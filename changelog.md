@@ -4,6 +4,15 @@ All notable changes to UI Lib are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [23.1.0] - 2026-12-11
+
+### Changed
+- Ported UI Lib and `testmod` from Minecraft 26.3 to Minecraft 26.4 (Fabric API `0.169.3+26.4`, Fabric Loader `0.20.1`, Fabric Loom `1.20.1`, NeoForge `26.4.0.19-beta`, NeoForm `26.4-1`, ModDevGradle `2.0.150`, Gradle `9.9.4`).
+- Updated GUI rendering methods (`extractRenderState`, `extractWidgetRenderState`, `extractBackground`, `extractContents`, `extractScrollbar`, `extractPanorama`), `IScreenAccessor`, `ScreenAccessor`, and `EditBoxMixin` to single-argument `GuiGraphicsExtractor` using `mouseX()`, `mouseY()`, and `partialTicks()`.
+- Migrated `RenderPipelines.GUI_TEXTURED` to `GuiPipeline.TEXTURED`, and replaced removed `Screen#addRenderableOnly`, `AbstractWidget#isHoveredOrFocused()` (`isHighlighted()`), and `Mth.clamp` (`Math.clamp`).
+- Updated `CycleButtonWidget`, `uilib.accesswidener`, `META-INF/accesstransformer.cfg`, and `testmod` for the 15-parameter `CycleButton` constructor (`AbstractCycleButton`).
+- Updated GitHub Actions workflows (`.github/workflows/publish.yml` and `.github/workflows/test.yml`) for `26.4` / `26.4-dev`.
+
 ## [22.1.0] - 2026-10-10
 
 ### Changed

@@ -13,9 +13,9 @@ public class CombinedBackground extends AbstractBackground {
     }
 
     @Override
-    public void extractRenderState(@NotNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(@NotNull GuiGraphicsExtractor guiGraphics) {
         for (IBackground background : backgrounds) {
-            background.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+            background.extractRenderState(guiGraphics);
         }
     }
 }

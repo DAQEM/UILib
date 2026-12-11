@@ -19,5 +19,5 @@ public interface IScreenAccessor {
 
     void uilib$extractBlurredBackground(GuiGraphicsExtractor guiGraphics);
 
-    void uilib$extractPanoramaBackground(GuiGraphicsExtractor guiGraphics, float partialTicks);
+    void uilib$extractPanoramaBackground(GuiGraphicsExtractor guiGraphics);
 }

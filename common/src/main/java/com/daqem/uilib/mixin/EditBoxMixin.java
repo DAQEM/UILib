@@ -4,9 +4,9 @@ import com.daqem.uilib.UILib;
 import com.daqem.uilib.api.widget.IEditBoxWidget;
 import com.daqem.uilib.gui.widget.EditBoxWidget;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.EditBox;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -34,12 +34,12 @@ public abstract class EditBoxMixin extends AbstractWidget implements IEditBoxWid
     }
 
     @Inject(method = "extractWidgetRenderState", at = @At("HEAD"))
-    private void uilib$captureGuiGraphicsExtractor(GuiGraphicsExtractor guiGraphics, int i, int j, float f, CallbackInfo ci) {
+    private void uilib$captureGuiGraphicsExtractor(GuiGraphicsExtractor guiGraphics, CallbackInfo ci) {
         this.uilib$guiGraphics = guiGraphics;
     }
 
     @Redirect(
-            method = "extractWidgetRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V",
+            method = "extractWidgetRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V",
             at = @At(
                     value = "INVOKE",
                     target = "Lnet/minecraft/client/gui/components/EditBox;isBordered()Z"
@@ -49,7 +49,7 @@ public abstract class EditBoxMixin extends AbstractWidget implements IEditBoxWid
         if (instance instanceof EditBoxWidget editBoxWidget && editBoxWidget.hasInputValidationErrors()) {
             if (this.uilib$guiGraphics != null) {
                 this.uilib$guiGraphics.blitSprite(
-                        RenderPipelines.GUI_TEXTURED,
+                        GuiPipeline.TEXTURED,
                         UILib.getId("widget/text_field_error"),
                         this.getX(),
                         this.getY(),

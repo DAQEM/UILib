@@ -43,11 +43,11 @@ public class AbstractScreen extends Screen implements IScreen {
     }
 
     @Override
-    public void extractBackground(@NotNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    public void extractBackground(@NotNull GuiGraphicsExtractor guiGraphics) {
         if (this.background != null) {
-            this.background.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+            this.background.extractRenderState(guiGraphics);
         } else {
-            super.extractBackground(guiGraphics, mouseX, mouseY, partialTick);
+            super.extractBackground(guiGraphics);
         }
     }
 
@@ -76,13 +76,15 @@ public class AbstractScreen extends Screen implements IScreen {
 
     @Override
     public void addComponent(IComponent component) {
-        this.addRenderableOnly(component);
+        if (screenAccessor != null) {
+            screenAccessor.uilib$getRenderables().add(component);
+        }
     }
 
     @Override
     public void addComponents(List<? extends IComponent> components) {
-        for (IComponent component : components) {
-            this.addRenderableOnly(component);
+        if (screenAccessor != null) {
+            screenAccessor.uilib$getRenderables().addAll(components);
         }
     }
 

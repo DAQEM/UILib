@@ -6,12 +6,12 @@ import com.daqem.uilib.api.widget.IWidget;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.MultiLineEditBox;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.screens.inventory.tooltip.BelowOrAboveWidgetTooltipPositioner;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner;
 import net.minecraft.client.gui.screens.inventory.tooltip.MenuTooltipPositioner;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.NotNull;
@@ -89,8 +89,8 @@ public class MultiLineEditBoxWidget extends MultiLineEditBox implements IWidget,
     }
 
     @Override
-    public void extractWidgetRenderState(@NotNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.extractWidgetRenderState(guiGraphics, mouseX, mouseY, partialTick);
+    public void extractWidgetRenderState(@NotNull GuiGraphicsExtractor guiGraphics) {
+        super.extractWidgetRenderState(guiGraphics);
 
         List<Component> components = this.validateInput(getValue());
         if (components != null && !components.isEmpty()) {
@@ -106,8 +106,8 @@ public class MultiLineEditBoxWidget extends MultiLineEditBox implements IWidget,
                     minecraft.font,
                     Language.getInstance().getVisualOrder(new ArrayList<>(tooltip)),
                     this.createTooltipPositioner(getRectangle(), isHovered(), isFocused()),
-                    mouseX,
-                    mouseY,
+                    guiGraphics.mouseX(),
+                    guiGraphics.mouseY(),
                     isFocused()
             );
         }
@@ -132,7 +132,7 @@ public class MultiLineEditBoxWidget extends MultiLineEditBox implements IWidget,
     @Override
     protected void extractBackground(@NotNull GuiGraphicsExtractor guiGraphics) {
         if (hasInputValidationErrors()) {
-            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, UILib.getId("widget/text_field_error"), getX(), getY(), getWidth(), getHeight());
+            guiGraphics.blitSprite(GuiPipeline.TEXTURED, UILib.getId("widget/text_field_error"), getX(), getY(), getWidth(), getHeight());
         } else {
             super.extractBackground(guiGraphics);
         }

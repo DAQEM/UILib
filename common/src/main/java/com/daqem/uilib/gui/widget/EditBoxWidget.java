@@ -12,7 +12,6 @@ import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.screens.inventory.tooltip.BelowOrAboveWidgetTooltipPositioner;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner;
 import net.minecraft.client.gui.screens.inventory.tooltip.MenuTooltipPositioner;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.NotNull;
@@ -38,7 +37,7 @@ public class EditBoxWidget extends EditBox implements IWidget, IInputValidatable
     }
 
     @Override
-    public void extractWidgetRenderState(@NotNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    public void extractWidgetRenderState(@NotNull GuiGraphicsExtractor guiGraphics) {
         // Had to add this because the text position wasn't updating correctly when set with an initial value
         if (this instanceof IEditBoxWidget editBoxWidget) {
             editBoxWidget.uilib$updateTextPosition();
@@ -51,7 +50,7 @@ public class EditBoxWidget extends EditBox implements IWidget, IInputValidatable
             clearInputValidationErrors();
         }
 
-        super.extractWidgetRenderState(guiGraphics, mouseX, mouseY, partialTick);
+        super.extractWidgetRenderState(guiGraphics);
 
         List<Component> tooltip = getInputValidationErrorsTooltip();
         Minecraft minecraft = Minecraft.getInstance();
@@ -60,8 +59,8 @@ public class EditBoxWidget extends EditBox implements IWidget, IInputValidatable
                     minecraft.font,
                     Language.getInstance().getVisualOrder(new ArrayList<>(tooltip)),
                     this.createTooltipPositioner(getRectangle(), isHovered(), isFocused()),
-                    mouseX,
-                    mouseY,
+                    guiGraphics.mouseX(),
+                    guiGraphics.mouseY(),
                     isFocused()
             );
         }

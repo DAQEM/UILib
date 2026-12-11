@@ -2,7 +2,7 @@ package com.daqem.uilib.gui.component.sprite;
 
 import com.daqem.uilib.gui.component.AbstractComponent;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 
 public abstract class AbstractSpriteComponent extends AbstractComponent {
@@ -17,7 +17,7 @@ public abstract class AbstractSpriteComponent extends AbstractComponent {
     @Override
     public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick, int parentWidth, int parentHeight) {
         guiGraphics.blitSprite(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 spriteLocation,
                 getTotalX(),
                 getTotalY(),

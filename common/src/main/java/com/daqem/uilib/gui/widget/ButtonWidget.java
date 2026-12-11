@@ -35,7 +35,7 @@ public class ButtonWidget extends Button implements IWidget {
     }
 
     @Override
-    protected void extractContents(@NotNull GuiGraphicsExtractor guiGraphics, int i, int j, float f) {
+    protected void extractContents(@NotNull GuiGraphicsExtractor guiGraphics) {
         this.extractDefaultSprite(guiGraphics);
         this.extractDefaultLabel(guiGraphics.textRendererForWidget(this, GuiGraphicsExtractor.HoveredTextEffects.NONE));
     }

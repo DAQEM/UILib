@@ -58,14 +58,14 @@ public class ScrollContainerWidget extends AbstractContainerWidget implements IW
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics) {
         guiGraphics.enableScissor(this.getX(), this.getY(), this.getX() + this.width, this.getY() + this.height);
 
         int currentY = -(int) this.scrollAmount();
         for (int i = 0; i < this.components.size(); i++) {
             IComponent component = this.components.get(i);
             component.setY(currentY);
-            component.extractRenderStateBase(guiGraphics, mouseX, mouseY, partialTick, this.width, this.height);
+            component.extractRenderStateBase(guiGraphics, guiGraphics.mouseX(), guiGraphics.mouseY(), guiGraphics.partialTicks(), this.width, this.height);
             currentY += component.getHeight();
             if (i < this.components.size() - 1) {
                 currentY += getContentSpacing();
@@ -73,7 +73,7 @@ public class ScrollContainerWidget extends AbstractContainerWidget implements IW
         }
 
         guiGraphics.disableScissor();
-        this.extractScrollbar(guiGraphics, mouseX, mouseY);
+        this.extractScrollbar(guiGraphics);
     }
 
     @Override

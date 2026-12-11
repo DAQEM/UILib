@@ -79,7 +79,7 @@ public class SkillTreeWidget extends ScrollContainer2DWidget implements IWidget,
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics) {
         if (this.components.isEmpty()) {
             return;
         }
@@ -89,12 +89,12 @@ public class SkillTreeWidget extends ScrollContainer2DWidget implements IWidget,
         int offsetY = (int) this.scrollAmount();
         component.setX(-offsetX);
         component.setY(-offsetY);
-        component.extractRenderStateBase(guiGraphics, mouseX, mouseY, partialTick, this.getWidth(), this.getHeight());
+        component.extractRenderStateBase(guiGraphics, guiGraphics.mouseX(), guiGraphics.mouseY(), guiGraphics.partialTicks(), this.getWidth(), this.getHeight());
         guiGraphics.disableScissor();
     }
 
     @Override
-    protected void extractScrollbar(@NotNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+    protected void extractScrollbar(@NotNull GuiGraphicsExtractor guiGraphics) {
         // No scrollbars
     }
 

@@ -34,7 +34,7 @@ public abstract class ScreenAccessor implements IScreenAccessor {
     protected abstract void extractBlurredBackground(GuiGraphicsExtractor graphics);
 
     @Shadow
-    protected abstract void extractPanorama(GuiGraphicsExtractor graphics, float a);
+    protected abstract void extractPanorama(GuiGraphicsExtractor graphics);
 
     @Override
     public List<Renderable> uilib$getRenderables() {
@@ -62,7 +62,7 @@ public abstract class ScreenAccessor implements IScreenAccessor {
     }
 
     @Override
-    public void uilib$extractPanoramaBackground(GuiGraphicsExtractor guiGraphics, float partialTicks) {
-        this.extractPanorama(guiGraphics, partialTicks);
+    public void uilib$extractPanoramaBackground(GuiGraphicsExtractor guiGraphics) {
+        this.extractPanorama(guiGraphics);
     }
 }

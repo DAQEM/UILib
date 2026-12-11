@@ -8,8 +8,8 @@ import com.daqem.uilib.gui.widget.CustomButtonWidget;
 import com.daqem.uilib.skilltree.AbstractSkillTree;
 import com.daqem.uilib.skilltree.AbstractSkillTreeItem;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.WidgetSprites;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -81,7 +81,7 @@ public class TestSkillTreeComponent extends SpriteComponent {
         @Override
         public void extractTooltips(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
             guiGraphics.blitSprite(
-                    RenderPipelines.GUI_TEXTURED,
+                    GuiPipeline.TEXTURED,
                     Identifier.withDefaultNamespace("advancements/title_box"),
                     getX() - 5,
                     getY() + 5,
@@ -89,7 +89,7 @@ public class TestSkillTreeComponent extends SpriteComponent {
                     getHeight() + 30
             );
             guiGraphics.blitSprite(
-                    RenderPipelines.GUI_TEXTURED,
+                    GuiPipeline.TEXTURED,
                     Identifier.withDefaultNamespace("advancements/task_frame_obtained"),
                     getX(),
                     getY(),

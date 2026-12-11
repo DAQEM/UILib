@@ -7,6 +7,7 @@ import com.daqem.uilib.api.widget.IWidget;
 import com.mojang.blaze3d.platform.cursor.CursorTypes;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractContainerWidget;
 import net.minecraft.client.gui.components.AbstractScrollArea;
 import net.minecraft.client.gui.components.events.GuiEventListener;
@@ -15,10 +16,8 @@ import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.navigation.ScreenDirection;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -95,7 +94,7 @@ public class ScrollContainer2DWidget extends AbstractContainerWidget implements 
         if (contentW <= adjW) {
             return 0;
         }
-        return Mth.clamp((int) ((float) (adjW * adjW) / contentW), 32, adjW - 8);
+        return Math.clamp((long) ((float) (adjW * adjW) / contentW), 32, Math.max(adjW - 8, 32));
     }
 
     protected double horizontalScrollRate() {
@@ -107,7 +106,7 @@ public class ScrollContainer2DWidget extends AbstractContainerWidget implements 
     }
 
     public void setHorizontalScrollAmount(double amount) {
-        this.horizontalScrollAmount = Mth.clamp(amount, 0.0, this.maxHorizontalScrollAmount());
+        this.horizontalScrollAmount = Math.clamp(amount, 0.0, (double) this.maxHorizontalScrollAmount());
     }
 
     @Override
@@ -208,7 +207,7 @@ public class ScrollContainer2DWidget extends AbstractContainerWidget implements 
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics) {
         boolean vBar = this.scrollable();
         boolean hBar = this.horizontalScrollbarVisible();
         int availW = this.width - (vBar ? 6 : 0);
@@ -221,7 +220,7 @@ public class ScrollContainer2DWidget extends AbstractContainerWidget implements 
             IComponent component = this.components.get(i);
             component.setX(currentX);
             component.setY(currentY);
-            component.extractRenderStateBase(guiGraphics, mouseX, mouseY, partialTick, availW, availH);
+            component.extractRenderStateBase(guiGraphics, guiGraphics.mouseX(), guiGraphics.mouseY(), guiGraphics.partialTicks(), availW, availH);
             currentY += component.getHeight();
             if (i < this.components.size() - 1) {
                 currentY += getContentSpacing();
@@ -229,20 +228,20 @@ public class ScrollContainer2DWidget extends AbstractContainerWidget implements 
         }
 
         guiGraphics.disableScissor();
-        this.extractScrollbar(guiGraphics, mouseX, mouseY);
+        this.extractScrollbar(guiGraphics);
     }
 
     @Override
-    protected void extractScrollbar(@NotNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+    protected void extractScrollbar(@NotNull GuiGraphicsExtractor guiGraphics) {
         // Vertical scrollbar
         if (this.scrollable()) {
             int adjH = this.height - (this.horizontalScrollbarVisible() ? 6 : 0);
             int scrollBarX = this.scrollBarX();
             int scrollerHeight = this.scrollerHeight();
             int scrollBarY = this.scrollBarY();
-            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, SCROLLER_BACKGROUND_SPRITE, scrollBarX, this.getY(), 6, adjH);
-            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, SCROLLER_SPRITE, scrollBarX, scrollBarY, 6, scrollerHeight);
-            if (this.isOverScrollbar(mouseX, mouseY)) {
+            guiGraphics.blitSprite(GuiPipeline.TEXTURED, SCROLLER_BACKGROUND_SPRITE, scrollBarX, this.getY(), 6, adjH);
+            guiGraphics.blitSprite(GuiPipeline.TEXTURED, SCROLLER_SPRITE, scrollBarX, scrollBarY, 6, scrollerHeight);
+            if (this.isOverScrollbar(guiGraphics.mouseX(), guiGraphics.mouseY())) {
                 guiGraphics.requestCursor(((IScrollAreaAccessor) this).uilib$isScrolling() ? CursorTypes.RESIZE_NS : CursorTypes.POINTING_HAND);
             }
         }
@@ -253,12 +252,12 @@ public class ScrollContainer2DWidget extends AbstractContainerWidget implements 
             int bottom = this.getBottom();
             int hY = bottom - 6;
             int hX = this.getX();
-            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, SCROLLER_BACKGROUND_SPRITE, hX, hY, adjW, 6);
+            guiGraphics.blitSprite(GuiPipeline.TEXTURED, SCROLLER_BACKGROUND_SPRITE, hX, hY, adjW, 6);
             int scrollerW = this.scrollerWidth();
             double fracH = this.maxHorizontalScrollAmount() > 0 ? this.horizontalScrollAmount() / this.maxHorizontalScrollAmount() : 0.0;
             int scrollerX = (int) (hX + fracH * (adjW - scrollerW));
-            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, SCROLLER_SPRITE, scrollerX, hY, scrollerW, 6);
-            if (this.isOverScrollbar(mouseX, mouseY)) {
+            guiGraphics.blitSprite(GuiPipeline.TEXTURED, SCROLLER_SPRITE, scrollerX, hY, scrollerW, 6);
+            if (this.isOverScrollbar(guiGraphics.mouseX(), guiGraphics.mouseY())) {
                 guiGraphics.requestCursor(((IScrollAreaAccessor) this).uilib$isScrolling() ? CursorTypes.RESIZE_NS : CursorTypes.POINTING_HAND);
             }
         }
@@ -286,7 +285,7 @@ public class ScrollContainer2DWidget extends AbstractContainerWidget implements 
         if (contentH <= adjH) {
             return 0;
         }
-        return Mth.clamp((int) ((float) (adjH * adjH) / contentH), 32, adjH - 8);
+        return Math.clamp((long) ((float) (adjH * adjH) / contentH), 32, Math.max(adjH - 8, 32));
     }
 
     @Override
