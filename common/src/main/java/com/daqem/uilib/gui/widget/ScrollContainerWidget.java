@@ -4,13 +4,10 @@ import com.daqem.uilib.api.IParent;
 import com.daqem.uilib.api.component.IComponent;
 import com.daqem.uilib.api.widget.IWidget;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.components.AbstractContainerWidget;
-import net.minecraft.client.gui.components.AbstractScrollArea;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
-import net.minecraft.client.gui.navigation.ScreenDirection;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.NotNull;
@@ -58,14 +55,14 @@ public class ScrollContainerWidget extends AbstractContainerWidget implements IW
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics) {
+    protected void renderWidget(@NotNull GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
         guiGraphics.enableScissor(this.getX(), this.getY(), this.getX() + this.width, this.getY() + this.height);
 
         int currentY = -(int) this.scrollAmount();
         for (int i = 0; i < this.components.size(); i++) {
             IComponent component = this.components.get(i);
             component.setY(currentY);
-            component.extractRenderStateBase(guiGraphics, guiGraphics.mouseX(), guiGraphics.mouseY(), guiGraphics.partialTicks(), this.width, this.height);
+            component.extractRenderStateBase(guiGraphics, mouseX, mouseY, partialTick, this.width, this.height);
             currentY += component.getHeight();
             if (i < this.components.size() - 1) {
                 currentY += getContentSpacing();
@@ -73,16 +70,11 @@ public class ScrollContainerWidget extends AbstractContainerWidget implements IW
         }
 
         guiGraphics.disableScissor();
-        this.extractScrollbar(guiGraphics);
+        this.extractScrollbar(guiGraphics, mouseX, mouseY);
     }
 
     @Override
     protected void updateWidgetNarration(@NotNull NarrationElementOutput narrationElementOutput) {
-    }
-
-    @Override
-    public @NotNull ScreenRectangle getBorderForArrowNavigation(@NotNull ScreenDirection direction) {
-        return new ScreenRectangle(this.getX(), this.getY(), this.width, this.contentHeight());
     }
 
     @Override

@@ -1,6 +1,7 @@
 package com.daqem.uilib.mixin;
 
 import com.daqem.uilib.api.screen.IScreen;
+import com.daqem.uilib.gui.widget.AbstractContainerWidget;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.gui.screens.Screen;
@@ -10,7 +11,6 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
-import java.lang.classfile.Opcode;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -35,7 +35,10 @@ public abstract class ScreenMixin {
         if ((Screen) (Object) this instanceof IScreen screen) {
             Set<NarratableEntry> widgets = new HashSet<>(narratables);
             for (GuiEventListener widget : screen.children()) {
-                if (widget instanceof NarratableEntry narratableEntry) {
+                // 1.21.1 has no NarratableEntry#getNarratables, so containers are expanded here.
+                if (widget instanceof AbstractContainerWidget container) {
+                    widgets.addAll(container.getNarratables());
+                } else if (widget instanceof NarratableEntry narratableEntry) {
                     widgets.add(narratableEntry);
                 }
             }

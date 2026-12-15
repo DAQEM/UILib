@@ -1,8 +1,9 @@
 package com.daqem.uilib.gui.background;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
+import org.jetbrains.annotations.NotNull;
 
 public class ColorBackground extends AbstractBackground {
 
@@ -13,8 +14,8 @@ public class ColorBackground extends AbstractBackground {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
-        if (Minecraft.getInstance().gui.screen() instanceof Screen screen) {
+    public void render(@NotNull GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
+        if (Minecraft.getInstance().screen instanceof Screen screen) {
             guiGraphics.fill(0, 0, screen.width, screen.height, color);
         }
     }
