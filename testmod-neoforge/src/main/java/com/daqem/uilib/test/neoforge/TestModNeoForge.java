@@ -26,18 +26,18 @@ public class TestModNeoForge {
         // Check if the action is a Press (1)
         if (event.getAction() == InputConstants.PRESS) {
             // Check if the key matches the configured KeyMapping
-            if (TestMod.OPEN_TEST_MENU.matches(event.getKeyEvent())) {
+            if (TestMod.OPEN_TEST_MENU.matches(event.getKey(), event.getScanCode())) {
                 Minecraft client = Minecraft.getInstance();
-                Screen screen = client.gui.screen();
+                Screen screen = client.screen;
 
                 if (screen instanceof TestScreen testScreen) {
                     // If focusing a validatable widget (like a text box), ignore the toggle to allow typing
                     if (testScreen.getFocused() instanceof IInputValidatable) {
                         return;
                     }
-                    client.gui.setScreen(null);
+                    client.setScreen(null);
                 } else if (screen == null) {
-                    client.gui.setScreen(new TestScreen());
+                    client.setScreen(new TestScreen());
                 }
             }
         }

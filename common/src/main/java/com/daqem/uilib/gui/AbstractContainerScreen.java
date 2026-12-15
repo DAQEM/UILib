@@ -5,7 +5,8 @@ import com.daqem.uilib.api.component.IComponent;
 import com.daqem.uilib.api.screen.IScreen;
 import com.daqem.uilib.api.screen.IScreenAccessor;
 import com.daqem.uilib.api.widget.IWidget;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import com.mojang.blaze3d.platform.InputConstants;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.network.chat.Component;
@@ -27,7 +28,10 @@ public class AbstractContainerScreen<T extends AbstractContainerMenu> extends ne
     }
 
     public AbstractContainerScreen(T menu, Inventory inventory, Component title, int imageWidth, int imageHeight) {
-        super(menu, inventory, title, imageWidth, imageHeight);
+        super(menu, inventory, title);
+        this.imageWidth = imageWidth;
+        this.imageHeight = imageHeight;
+        this.inventoryLabelY = imageHeight - 94;
     }
 
     @Override
@@ -48,12 +52,51 @@ public class AbstractContainerScreen<T extends AbstractContainerMenu> extends ne
     }
 
     @Override
-    public void extractBackground(@NotNull GuiGraphicsExtractor guiGraphics) {
+    public void renderBackground(@NotNull GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
         if (this.background != null) {
-            this.background.extractRenderState(guiGraphics);
+            this.background.render(guiGraphics, mouseX, mouseY, partialTick);
+            this.renderBg(guiGraphics, partialTick, mouseX, mouseY);
         } else {
-            super.extractBackground(guiGraphics);
+            super.renderBackground(guiGraphics, mouseX, mouseY, partialTick);
         }
+    }
+
+    /**
+     * Draws the container texture on top of the background. Does nothing by default.
+     */
+    @Override
+    protected void renderBg(@NotNull GuiGraphics guiGraphics, float partialTick, int mouseX, int mouseY) {
+    }
+
+    @Override
+    public void render(@NotNull GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
+        super.render(guiGraphics, mouseX, mouseY, partialTick);
+        // 1.21.1 leaves the tooltip of the hovered slot to the subclass.
+        this.renderTooltip(guiGraphics, mouseX, mouseY);
+    }
+
+    @Override
+    public boolean mouseDragged(double mouseX, double mouseY, int button, double dragX, double dragY) {
+        // The 1.21.1 container screen never forwards drags to its widgets.
+        GuiEventListener focused = this.getFocused();
+        if (focused != null && this.isDragging() && button == InputConstants.MOUSE_BUTTON_LEFT
+                && focused.mouseDragged(mouseX, mouseY, button, dragX, dragY)) {
+            return true;
+        }
+        return super.mouseDragged(mouseX, mouseY, button, dragX, dragY);
+    }
+
+    @Override
+    public boolean mouseReleased(double mouseX, double mouseY, int button) {
+        // The 1.21.1 container screen never forwards releases to its widgets.
+        GuiEventListener focused = this.getFocused();
+        if (this.isDragging() && button == InputConstants.MOUSE_BUTTON_LEFT) {
+            this.setDragging(false);
+            if (focused != null) {
+                focused.mouseReleased(mouseX, mouseY, button);
+            }
+        }
+        return super.mouseReleased(mouseX, mouseY, button);
     }
 
     @Override

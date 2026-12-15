@@ -1,7 +1,7 @@
 package com.daqem.uilib.mixin;
 
 import com.daqem.uilib.api.screen.IScreenAccessor;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
@@ -31,10 +31,10 @@ public abstract class ScreenAccessor implements IScreenAccessor {
     protected abstract void removeWidget(GuiEventListener listener);
 
     @Shadow
-    protected abstract void extractBlurredBackground(GuiGraphicsExtractor graphics);
+    protected abstract void renderBlurredBackground(float partialTick);
 
     @Shadow
-    protected abstract void extractPanorama(GuiGraphicsExtractor graphics);
+    protected abstract void renderPanorama(GuiGraphics guiGraphics, float partialTick);
 
     @Override
     public List<Renderable> uilib$getRenderables() {
@@ -57,12 +57,12 @@ public abstract class ScreenAccessor implements IScreenAccessor {
     }
 
     @Override
-    public void uilib$extractBlurredBackground(GuiGraphicsExtractor guiGraphics) {
-        this.extractBlurredBackground(guiGraphics);
+    public void uilib$extractBlurredBackground(GuiGraphics guiGraphics, float partialTick) {
+        this.renderBlurredBackground(partialTick);
     }
 
     @Override
-    public void uilib$extractPanoramaBackground(GuiGraphicsExtractor guiGraphics) {
-        this.extractPanorama(guiGraphics);
+    public void uilib$extractPanoramaBackground(GuiGraphics guiGraphics, float partialTick) {
+        this.renderPanorama(guiGraphics, partialTick);
     }
 }

@@ -3,7 +3,7 @@ package com.daqem.uilib.gui.component.skilltree;
 import com.daqem.uilib.api.skilltree.ISkillTree;
 import com.daqem.uilib.gui.component.EmptyComponent;
 import com.daqem.uilib.gui.widget.skilltree.SkillTreeWidget;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 
 public class SkillTreeComponent extends EmptyComponent {
 
@@ -31,8 +31,12 @@ public class SkillTreeComponent extends EmptyComponent {
     }
 
     @Override
-    public void extractRenderStateBase(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick, int parentWidth, int parentHeight) {
+    public void extractRenderStateBase(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick, int parentWidth, int parentHeight) {
         super.extractRenderStateBase(guiGraphics, mouseX, mouseY, partialTick, parentWidth, parentHeight);
+        // 1.21.1 depth-tests the GUI, so the tooltips have to be lifted above the items drawn in the tree.
+        guiGraphics.pose().pushPose();
+        guiGraphics.pose().translate(0.0F, 0.0F, 400.0F);
         this.skillTreeWidget.extractTooltips(guiGraphics, mouseX, mouseY);
+        guiGraphics.pose().popPose();
     }
 }
