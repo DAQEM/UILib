@@ -1,6 +1,6 @@
 plugins {
     id 'multiloader-common'
-    id 'net.fabricmc.fabric-loom-remap'
+    id 'fabric-loom'
 }
 
 // Create custom configurations to merge testmod-common safely

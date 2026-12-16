@@ -80,14 +80,14 @@ processResources {
             "minecraft_version"    : project.minecraft_version,
             "java_version"         : project.java_version,
             "fabric_loader_version": project.fabric_loader_version,
-            "neoforge_version"     : project.neoforge_version
+            "forge_version"        : project.forge_version
     ]
 
     var jsonExpandProps = expandProps.collectEntries {
         key, value -> [(key): value instanceof String ? value.replace("\n", "\\\\n") : value]
     }
 
-    filesMatching(['META-INF/mods.toml', 'META-INF/neoforge.mods.toml']) {
+    filesMatching('META-INF/mods.toml') {
         expand expandProps
     }
 

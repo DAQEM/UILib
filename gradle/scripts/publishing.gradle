@@ -1,9 +1,11 @@
 apply plugin: "me.modmuss50.mod-publish-plugin"
 
 publishMods {
-    def capitalizedProjectName = project.name == "fabric" ? "Fabric" : "NeoForge"
-    // Fabric ships the intermediary-remapped jar, NeoForge runs on Mojang mappings and ships the plain jar.
-    file = project.name == "fabric" ? remapJar.archiveFile : jar.archiveFile
+    def capitalizedProjectName = project.name == "fabric" ? "Fabric" : "Forge"
+    // Neither loader runs on Mojang mappings here: Fabric ships Loom's intermediary jar and Forge the SRG jar.
+    // Looked up lazily because ModDevGradle only registers reobfJar once the legacyForge block has run.
+    def releaseJarTask = project.name == "fabric" ? "remapJar" : "reobfJar"
+    file = project.provider { project.tasks.getByName(releaseJarTask) }.flatMap { it.archiveFile }
     displayName = "${project.mod_name} ${capitalizedProjectName} ${project.minecraft_version} - ${project.version}"
     version = project.version
     changelog = rootProject.file("changelog.md").exists() ? rootProject.file("changelog.md").text : "No changelog provided."
@@ -17,7 +19,7 @@ publishMods {
             projectId = rootProject.curse_forge_project_id
 
             minecraftVersionList(rootProject.supported_minecraft_versions)
-            javaVersions.add(JavaVersion.VERSION_21)
+            javaVersions.add(JavaVersion.VERSION_17)
 
             client = true
             server = true

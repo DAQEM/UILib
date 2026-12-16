@@ -33,7 +33,7 @@ public class SkillTreeComponent extends EmptyComponent {
     @Override
     public void extractRenderStateBase(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick, int parentWidth, int parentHeight) {
         super.extractRenderStateBase(guiGraphics, mouseX, mouseY, partialTick, parentWidth, parentHeight);
-        // 1.21.1 depth-tests the GUI, so the tooltips have to be lifted above the items drawn in the tree.
+        // 1.20.1 depth-tests the GUI, so the tooltips have to be lifted above the items drawn in the tree.
         guiGraphics.pose().pushPose();
         guiGraphics.pose().translate(0.0F, 0.0F, 400.0F);
         this.skillTreeWidget.extractTooltips(guiGraphics, mouseX, mouseY);

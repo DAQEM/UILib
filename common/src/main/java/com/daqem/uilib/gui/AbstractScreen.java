@@ -5,6 +5,7 @@ import com.daqem.uilib.api.component.IComponent;
 import com.daqem.uilib.api.screen.IScreen;
 import com.daqem.uilib.api.screen.IScreenAccessor;
 import com.daqem.uilib.api.widget.IWidget;
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.components.events.GuiEventListener;
@@ -42,13 +43,37 @@ public class AbstractScreen extends Screen implements IScreen {
         return widgets;
     }
 
-    @Override
+    /**
+     * Draws the background behind the components and widgets. Called by {@link #render}, because 1.20.1 leaves that to every
+     * screen and only has {@link #renderBackground(GuiGraphics)}.
+     */
     public void renderBackground(@NotNull GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
         if (this.background != null) {
             this.background.render(guiGraphics, mouseX, mouseY, partialTick);
         } else {
-            super.renderBackground(guiGraphics, mouseX, mouseY, partialTick);
+            this.renderBackground(guiGraphics);
         }
+    }
+
+    @Override
+    public void render(@NotNull GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
+        this.renderBackground(guiGraphics, mouseX, mouseY, partialTick);
+        super.render(guiGraphics, mouseX, mouseY, partialTick);
+    }
+
+    @Override
+    public boolean mouseReleased(double mouseX, double mouseY, int button) {
+        // The 1.20.1 screen only tells the widget below the mouse, which does not have to be the one that was pressed.
+        if (button == InputConstants.MOUSE_BUTTON_LEFT && this.isDragging()) {
+            this.setDragging(false);
+            GuiEventListener focused = this.getFocused();
+            if (focused != null) {
+                return focused.mouseReleased(mouseX, mouseY, button);
+            }
+        }
+        return this.getChildAt(mouseX, mouseY)
+                .filter(child -> child.mouseReleased(mouseX, mouseY, button))
+                .isPresent();
     }
 
     @Override

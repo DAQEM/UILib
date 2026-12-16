@@ -1,6 +1,8 @@
 package com.daqem.uilib.mixin;
 
 import com.daqem.uilib.api.screen.IScreenAccessor;
+import com.daqem.uilib.client.BlurEffect;
+import com.daqem.uilib.client.PanoramaEffect;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.components.events.GuiEventListener;
@@ -31,10 +33,10 @@ public abstract class ScreenAccessor implements IScreenAccessor {
     protected abstract void removeWidget(GuiEventListener listener);
 
     @Shadow
-    protected abstract void renderBlurredBackground(float partialTick);
+    public int width;
 
     @Shadow
-    protected abstract void renderPanorama(GuiGraphics guiGraphics, float partialTick);
+    public int height;
 
     @Override
     public List<Renderable> uilib$getRenderables() {
@@ -58,11 +60,11 @@ public abstract class ScreenAccessor implements IScreenAccessor {
 
     @Override
     public void uilib$extractBlurredBackground(GuiGraphics guiGraphics, float partialTick) {
-        this.renderBlurredBackground(partialTick);
+        BlurEffect.INSTANCE.render(guiGraphics, partialTick);
     }
 
     @Override
     public void uilib$extractPanoramaBackground(GuiGraphics guiGraphics, float partialTick) {
-        this.renderPanorama(guiGraphics, partialTick);
+        PanoramaEffect.render(guiGraphics, this.width, this.height, partialTick);
     }
 }

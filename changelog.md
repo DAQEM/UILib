@@ -4,6 +4,29 @@ All notable changes to UI Lib are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.0.0-PR1] - 2026-12-16
+
+Backport of UI Lib 9.1.0-PR2 (Minecraft 1.21.1) to Minecraft 1.20.1 on Fabric and Forge. See `migration.md` for the API differences.
+
+### Added
+- Added a GUI sprite atlas (`client.sprite.GuiSpriteManager`), because Minecraft 1.20.1 has neither the atlas nor `GuiGraphics#blitSprite`. Sprites in `assets/<namespace>/textures/gui/sprites` and their `gui.scaling` metadata (`stretch`, `tile`, `nine_slice`) work like on newer versions.
+- Added the vanilla `widget/*`, `advancements/*`, `recipe_book/*`, `toast/*` and `container/slot` sprites, cut out of the 1.20.1 texture sheets by `assets/uilib/atlases/gui.json`. `widget/scroller`, `widget/scroller_background`, `widget/text_field`, `widget/text_field_highlighted`, `widget/cross_button` and `widget/cross_button_highlighted` have no 1.20.1 sheet and come with UI Lib.
+- Added `gui.widget.WidgetSprites` in place of the missing vanilla class.
+- Added a background blur (`client.BlurEffect`) for `BlurredBackground`, which Minecraft 1.20.1 does not have.
+- Added horizontal scrolling to `ScrollContainer2DWidget` on Minecraft 1.20.1, where vanilla only passes on the vertical scroll.
+- Added `getRight()`, `getBottom()` and `setHeight(int)` to `AbstractScrollArea`, which the 1.20.1 `AbstractWidget` does not have.
+
+### Changed
+- Ported UI Lib and `testmod` from Minecraft 1.21.1 to Minecraft 1.20.1 and Java 17 (Fabric API `0.92.13+1.20.1`, Fabric Loader `0.20.1`, Fabric Loom `1.10.5`, Forge `47.4.29`, Parchment `2023.09.03`, ModDevGradle (legacy Forge) `2.0.150`, Gradle `8.14.9`).
+- Replaced the NeoForge modules with Forge modules. The artifact is now `uilib-forge`.
+- `AbstractScreen` and `AbstractContainerScreen` draw their background from `render`, because Minecraft 1.20.1 leaves that to every screen.
+- `AbstractScreen` releases the widget that was pressed, even when the mouse is no longer above it.
+- `EditBoxWidget` draws its border inside its bounds, so scroll containers do not cut it off, and its cursor blinks without the screen having to tick it.
+- The GitHub workflows run on Java 17 without the Gradle daemon and publish from `1.20.1` and `1.20.1-snapshot`.
+
+### Fixed
+- Fixed clicks in a `MultiLineEditBoxWidget` not moving the cursor, which is a bug in Minecraft 1.20.1.
+
 ## [9.1.0-PR2] - 2026-12-15
 
 Backport of UI Lib 23.1.0 (Minecraft 26.4) to Minecraft 1.21.1. See `migration.md` for the API differences.

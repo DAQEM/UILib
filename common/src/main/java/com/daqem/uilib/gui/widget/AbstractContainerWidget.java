@@ -15,7 +15,7 @@ import java.util.List;
 
 /**
  * Backport of the scrollable container widget from newer Minecraft versions. The vanilla class with the same name
- * exists in Minecraft 1.21.1, but it is not a scroll area.
+ * exists in Minecraft 1.20.1, but it is not a scroll area.
  */
 public abstract class AbstractContainerWidget extends AbstractScrollArea implements ContainerEventHandler {
 
@@ -83,7 +83,7 @@ public abstract class AbstractContainerWidget extends AbstractScrollArea impleme
 
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        // 1.21.1 screens offer every click to every child, so children scrolled out of view must not receive it.
+        // 1.20.1 screens offer every click to every child, so children scrolled out of view must not receive it.
         if (!this.isMouseOver(mouseX, mouseY)) {
             return false;
         }
@@ -94,7 +94,7 @@ public abstract class AbstractContainerWidget extends AbstractScrollArea impleme
     @Override
     public boolean mouseReleased(double mouseX, double mouseY, int button) {
         super.mouseReleased(mouseX, mouseY, button);
-        // Not ContainerEventHandler's default: on 1.21.1 that also releases children that were never pressed.
+        // Not ContainerEventHandler's default: on 1.20.1 that also releases children that were never pressed.
         if (button == InputConstants.MOUSE_BUTTON_LEFT && this.isDragging()) {
             this.setDragging(false);
             if (this.getFocused() != null) {

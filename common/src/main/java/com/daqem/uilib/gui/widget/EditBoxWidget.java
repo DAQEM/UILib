@@ -2,14 +2,11 @@ package com.daqem.uilib.gui.widget;
 
 import com.daqem.uilib.api.widget.IInputValidatable;
 import com.daqem.uilib.api.widget.IWidget;
+import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.EditBox;
-import net.minecraft.client.gui.navigation.ScreenRectangle;
-import net.minecraft.client.gui.screens.inventory.tooltip.BelowOrAboveWidgetTooltipPositioner;
-import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner;
-import net.minecraft.client.gui.screens.inventory.tooltip.MenuTooltipPositioner;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.NotNull;
@@ -20,10 +17,13 @@ import java.util.List;
 
 public class EditBoxWidget extends EditBox implements IWidget, IInputValidatable {
 
+    private static final long MILLIS_PER_TICK = 50L;
+
     private List<Component> inputValidationErrors = new ArrayList<>();
+    private long focusedTime = Util.getMillis();
 
     public EditBoxWidget(Font font, int width, int height, Component title) {
-        super(font, width, height, title);
+        super(font, 0, 0, width, height, title);
     }
 
     public EditBoxWidget(Font font, int x, int y, int width, int height, Component title) {
@@ -43,6 +43,8 @@ public class EditBoxWidget extends EditBox implements IWidget, IInputValidatable
             clearInputValidationErrors();
         }
 
+        // Vanilla 1.20.1 needs the screen to tick the edit box, otherwise the cursor does not blink.
+        this.frame = (int) ((Util.getMillis() - this.focusedTime) / MILLIS_PER_TICK);
         super.renderWidget(guiGraphics, mouseX, mouseY, partialTick);
 
         List<Component> tooltip = getInputValidationErrorsTooltip();
@@ -50,9 +52,17 @@ public class EditBoxWidget extends EditBox implements IWidget, IInputValidatable
         if (tooltip != null && minecraft.screen != null && (isHovered() || isFocused() && minecraft.getLastInputType().isKeyboard())) {
             minecraft.screen.setTooltipForNextRenderPass(
                     Language.getInstance().getVisualOrder(new ArrayList<>(tooltip)),
-                    this.createTooltipPositioner(getRectangle(), isHovered(), isFocused()),
+                    this.createTooltipPositioner(),
                     isFocused()
             );
+        }
+    }
+
+    @Override
+    public void setFocused(boolean focused) {
+        super.setFocused(focused);
+        if (focused) {
+            this.focusedTime = Util.getMillis();
         }
     }
 
@@ -70,11 +80,5 @@ public class EditBoxWidget extends EditBox implements IWidget, IInputValidatable
             errors = new ArrayList<>();
         }
         this.inputValidationErrors = errors;
-    }
-
-    private ClientTooltipPositioner createTooltipPositioner(ScreenRectangle screenRectangle, boolean hovering, boolean focused) {
-        return !hovering && focused && Minecraft.getInstance().getLastInputType().isKeyboard()
-                ? new BelowOrAboveWidgetTooltipPositioner(screenRectangle)
-                : new MenuTooltipPositioner(screenRectangle);
     }
 }

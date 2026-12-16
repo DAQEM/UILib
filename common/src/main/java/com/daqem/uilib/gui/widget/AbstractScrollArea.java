@@ -1,24 +1,26 @@
 package com.daqem.uilib.gui.widget;
 
 import com.daqem.uilib.api.widget.IScrollAreaAccessor;
+import com.daqem.uilib.client.ScrollInput;
 import com.daqem.uilib.util.GuiSprites;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 /**
  * Backport of the vanilla scroll area that newer Minecraft versions ship as
- * {@code net.minecraft.client.gui.components.AbstractScrollArea}. Minecraft 1.21.1 has no equivalent.
+ * {@code net.minecraft.client.gui.components.AbstractScrollArea}. Minecraft 1.20.1 has no equivalent.
  */
 public abstract class AbstractScrollArea extends AbstractWidget implements IScrollAreaAccessor {
 
     public static final int SCROLLBAR_WIDTH = 6;
     private static final int SCROLLBAR_MIN_HEIGHT = 32;
-    private static final ResourceLocation SCROLLER_SPRITE = ResourceLocation.withDefaultNamespace("widget/scroller");
-    private static final ResourceLocation SCROLLER_BACKGROUND_SPRITE = ResourceLocation.withDefaultNamespace("widget/scroller_background");
+    private static final ResourceLocation SCROLLER_SPRITE = new ResourceLocation("widget/scroller");
+    private static final ResourceLocation SCROLLER_BACKGROUND_SPRITE = new ResourceLocation("widget/scroller_background");
 
     private final ScrollbarSettings scrollbarSettings;
     private double scrollAmount;
@@ -35,7 +37,14 @@ public abstract class AbstractScrollArea extends AbstractWidget implements IScro
         return this.scrolling;
     }
 
+    /**
+     * Minecraft 1.20.1 only knows the vertical scroll, override {@link #mouseScrolled(double, double, double, double)} instead.
+     */
     @Override
+    public boolean mouseScrolled(double mouseX, double mouseY, double delta) {
+        return this.mouseScrolled(mouseX, mouseY, ScrollInput.getScrollX(), ScrollInput.getScrollY(delta));
+    }
+
     public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
         if (this.visible && this.scrollable()) {
             this.setScrollAmount(this.scrollAmount() - scrollY * this.scrollRate());
@@ -67,12 +76,24 @@ public abstract class AbstractScrollArea extends AbstractWidget implements IScro
         this.scrolling = false;
     }
 
+    public int getRight() {
+        return this.getX() + this.getWidth();
+    }
+
+    public int getBottom() {
+        return this.getY() + this.getHeight();
+    }
+
+    public void setHeight(int height) {
+        this.height = height;
+    }
+
     public double scrollAmount() {
         return this.scrollAmount;
     }
 
     public void setScrollAmount(double scrollAmount) {
-        this.scrollAmount = Math.clamp(scrollAmount, 0.0, (double) this.maxScrollAmount());
+        this.scrollAmount = Mth.clamp(scrollAmount, 0.0, this.maxScrollAmount());
     }
 
     public boolean updateScrolling(double mouseX, double mouseY, int button) {
@@ -109,7 +130,7 @@ public abstract class AbstractScrollArea extends AbstractWidget implements IScro
 
     protected int scrollerHeight() {
         return this.scrollbarSettings.resizingScrollbar()
-                ? Math.clamp((int) ((float) (this.height * this.height) / this.contentHeight()), this.scrollbarMinHeight(), Math.max(this.height - 8, 32))
+                ? Mth.clamp((int) ((float) (this.height * this.height) / this.contentHeight()), this.scrollbarMinHeight(), Math.max(this.height - 8, 32))
                 : this.scrollbarMinHeight();
     }
 

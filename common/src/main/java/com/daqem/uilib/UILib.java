@@ -21,6 +21,6 @@ public class UILib {
     }
 
     public static ResourceLocation getId(String location) {
-        return ResourceLocation.fromNamespaceAndPath(MOD_ID, location);
+        return new ResourceLocation(MOD_ID, location);
     }
 }
