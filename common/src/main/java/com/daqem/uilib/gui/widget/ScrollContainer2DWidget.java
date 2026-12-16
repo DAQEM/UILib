@@ -12,6 +12,7 @@ import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -22,8 +23,8 @@ import java.util.Optional;
 
 public class ScrollContainer2DWidget extends AbstractContainerWidget implements IWidget, IParent {
 
-    private static final ResourceLocation SCROLLER_SPRITE = ResourceLocation.withDefaultNamespace("widget/scroller");
-    private static final ResourceLocation SCROLLER_BACKGROUND_SPRITE = ResourceLocation.withDefaultNamespace("widget/scroller_background");
+    private static final ResourceLocation SCROLLER_SPRITE = new ResourceLocation("widget/scroller");
+    private static final ResourceLocation SCROLLER_BACKGROUND_SPRITE = new ResourceLocation("widget/scroller_background");
 
     protected final List<IComponent> components = new ArrayList<>();
     private final int contentSpacing;
@@ -88,7 +89,7 @@ public class ScrollContainer2DWidget extends AbstractContainerWidget implements 
         if (contentW <= adjW) {
             return 0;
         }
-        return Math.clamp((long) ((float) (adjW * adjW) / contentW), 32, Math.max(adjW - 8, 32));
+        return Mth.clamp((int) ((float) (adjW * adjW) / contentW), 32, Math.max(adjW - 8, 32));
     }
 
     protected double horizontalScrollRate() {
@@ -100,7 +101,7 @@ public class ScrollContainer2DWidget extends AbstractContainerWidget implements 
     }
 
     public void setHorizontalScrollAmount(double amount) {
-        this.horizontalScrollAmount = Math.clamp(amount, 0.0, (double) this.maxHorizontalScrollAmount());
+        this.horizontalScrollAmount = Mth.clamp(amount, 0.0, this.maxHorizontalScrollAmount());
     }
 
     @Override
@@ -122,7 +123,7 @@ public class ScrollContainer2DWidget extends AbstractContainerWidget implements 
 
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        // 1.21.1 screens offer every click to every child, so clicks outside this container have to be rejected here.
+        // 1.20.1 screens offer every click to every child, so clicks outside this container have to be rejected here.
         if (!this.isMouseOver(mouseX, mouseY)) {
             return false;
         }
@@ -274,7 +275,7 @@ public class ScrollContainer2DWidget extends AbstractContainerWidget implements 
         if (contentH <= adjH) {
             return 0;
         }
-        return Math.clamp((long) ((float) (adjH * adjH) / contentH), 32, Math.max(adjH - 8, 32));
+        return Mth.clamp((int) ((float) (adjH * adjH) / contentH), 32, Math.max(adjH - 8, 32));
     }
 
     @Override

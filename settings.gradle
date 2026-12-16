@@ -11,6 +11,7 @@ pluginManagement {
             }
             filter {
                 includeGroupAndSubgroups('net.fabricmc')
+                includeGroup('fabric-loom')
             }
         }
     }
@@ -23,10 +24,10 @@ plugins {
 
 include("common")
 include("fabric")
-include("neoforge")
+include("forge")
 
 include("testmod-common")
 include("testmod-fabric")
-include("testmod-neoforge")
+include("testmod-forge")
 
 rootProject.name = "UILib"

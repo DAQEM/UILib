@@ -4,16 +4,14 @@ import com.daqem.uilib.UILib;
 import com.daqem.uilib.api.widget.IInputValidatable;
 import com.daqem.uilib.api.widget.IWidget;
 import com.daqem.uilib.util.GuiSprites;
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.MultiLineEditBox;
 import net.minecraft.client.gui.components.MultilineTextField;
-import net.minecraft.client.gui.navigation.ScreenRectangle;
-import net.minecraft.client.gui.screens.inventory.tooltip.BelowOrAboveWidgetTooltipPositioner;
-import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner;
-import net.minecraft.client.gui.screens.inventory.tooltip.MenuTooltipPositioner;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
@@ -38,6 +36,7 @@ public class MultiLineEditBoxWidget extends MultiLineEditBox implements IWidget,
     private final boolean showBackground;
     private final boolean showDecorations;
     private List<Component> inputValidationErrors = new ArrayList<>();
+    private long focusedTime = Util.getMillis();
 
     public MultiLineEditBoxWidget(
             Font font,
@@ -127,10 +126,33 @@ public class MultiLineEditBoxWidget extends MultiLineEditBox implements IWidget,
         if (tooltip != null && minecraft.screen != null && (isHovered() || isFocused() && minecraft.getLastInputType().isKeyboard())) {
             minecraft.screen.setTooltipForNextRenderPass(
                     Language.getInstance().getVisualOrder(new ArrayList<>(tooltip)),
-                    this.createTooltipPositioner(getRectangle(), isHovered(), isFocused()),
+                    this.createTooltipPositioner(),
                     isFocused()
             );
         }
+    }
+
+    @Override
+    public void setFocused(boolean focused) {
+        super.setFocused(focused);
+        if (focused) {
+            this.focusedTime = Util.getMillis();
+        }
+    }
+
+    @Override
+    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        // Vanilla 1.20.1 handles the click on the widget itself first and then never gets to moving the cursor.
+        boolean handled = super.mouseClicked(mouseX, mouseY, button);
+        if (this.visible && button == InputConstants.MOUSE_BUTTON_LEFT && this.withinContentAreaPoint(mouseX, mouseY)) {
+            this.textField.setSelecting(Screen.hasShiftDown());
+            this.textField.seekCursorToPoint(
+                    mouseX - this.getX() - this.innerPadding(),
+                    mouseY - this.getY() - this.innerPadding() + this.scrollAmount()
+            );
+            return true;
+        }
+        return handled;
     }
 
     @Override
@@ -171,7 +193,7 @@ public class MultiLineEditBoxWidget extends MultiLineEditBox implements IWidget,
     }
 
     /**
-     * Vanilla 1.21.1 hardcodes the text color, text shadow and cursor color, so the contents are drawn here instead.
+     * Vanilla 1.20.1 hardcodes the text color, text shadow and cursor color, so the contents are drawn here instead.
      */
     @Override
     protected void renderContents(@NotNull GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
@@ -233,11 +255,5 @@ public class MultiLineEditBoxWidget extends MultiLineEditBox implements IWidget,
             }
             lineTop += lineHeight;
         }
-    }
-
-    private ClientTooltipPositioner createTooltipPositioner(ScreenRectangle screenRectangle, boolean hovering, boolean focused) {
-        return !hovering && focused && Minecraft.getInstance().getLastInputType().isKeyboard()
-                ? new BelowOrAboveWidgetTooltipPositioner(screenRectangle)
-                : new MenuTooltipPositioner(screenRectangle);
     }
 }

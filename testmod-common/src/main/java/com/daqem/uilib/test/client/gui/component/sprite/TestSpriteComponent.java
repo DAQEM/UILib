@@ -6,6 +6,6 @@ import net.minecraft.resources.ResourceLocation;
 public class TestSpriteComponent extends AbstractSpriteComponent {
 
     public TestSpriteComponent(int x, int y, int width, int height) {
-        super(x, y, width, height, ResourceLocation.withDefaultNamespace("recipe_book/overlay_recipe"));
+        super(x, y, width, height, new ResourceLocation("recipe_book/overlay_recipe"));
     }
 }

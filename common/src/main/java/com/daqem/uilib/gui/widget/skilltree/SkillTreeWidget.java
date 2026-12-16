@@ -33,12 +33,12 @@ public class SkillTreeWidget extends ScrollContainer2DWidget implements IWidget,
 
     @Override
     protected int contentHeight() {
-        return this.components.isEmpty() ? 0 : this.components.getFirst().getHeight();
+        return this.components.isEmpty() ? 0 : this.components.get(0).getHeight();
     }
 
     @Override
     protected int contentWidth() {
-        return this.components.isEmpty() ? 0 : this.components.getFirst().getWidth();
+        return this.components.isEmpty() ? 0 : this.components.get(0).getWidth();
     }
 
     @Override
@@ -53,20 +53,20 @@ public class SkillTreeWidget extends ScrollContainer2DWidget implements IWidget,
             throw new IllegalArgumentException("SkillTreeWidget can only hold one component.");
         }
         if (!components.isEmpty()) {
-            this.addComponent(components.getFirst());
+            this.addComponent(components.get(0));
         }
     }
 
     @Override
     public void removeComponent(IComponent component) {
-        if (!this.components.isEmpty() && this.components.getFirst() == component) {
+        if (!this.components.isEmpty() && this.components.get(0) == component) {
             this.components.clear();
         }
     }
 
     @Override
     public void removeComponents(List<? extends IComponent> components) {
-        if (!this.components.isEmpty() && components.contains(this.components.getFirst())) {
+        if (!this.components.isEmpty() && components.contains(this.components.get(0))) {
             this.components.clear();
         }
     }
@@ -82,7 +82,7 @@ public class SkillTreeWidget extends ScrollContainer2DWidget implements IWidget,
             return;
         }
         guiGraphics.enableScissor(this.getX(), this.getY(), this.getX() + this.getWidth(), this.getY() + this.getHeight());
-        IComponent component = this.components.getFirst();
+        IComponent component = this.components.get(0);
         int offsetX = (int) this.horizontalScrollAmount();
         int offsetY = (int) this.scrollAmount();
         component.setX(-offsetX);
@@ -108,7 +108,7 @@ public class SkillTreeWidget extends ScrollContainer2DWidget implements IWidget,
 
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        // 1.21.1 screens offer every click to every child, so clicks outside the tree have to be rejected here.
+        // 1.20.1 screens offer every click to every child, so clicks outside the tree have to be rejected here.
         if (!this.isMouseOver(mouseX, mouseY)) {
             return false;
         }
@@ -142,7 +142,7 @@ public class SkillTreeWidget extends ScrollContainer2DWidget implements IWidget,
 
     @Override
     public boolean mouseReleased(double mouseX, double mouseY, int button) {
-        // 1.21.1 screens also forward releases that started outside the widget.
+        // 1.20.1 screens also forward releases that started outside the widget.
         boolean wasPressed = this.isDragging();
         super.mouseReleased(mouseX, mouseY, button);
         if (wasPressed && this.isValidClickButton(button)) {
@@ -191,12 +191,12 @@ public class SkillTreeWidget extends ScrollContainer2DWidget implements IWidget,
 
     @Override
     public @NotNull List<? extends GuiEventListener> children() {
-        return this.components.isEmpty() ? List.of() : this.components.getFirst().getAllWidgets();
+        return this.components.isEmpty() ? List.of() : this.components.get(0).getAllWidgets();
     }
 
     @Override
     public @NotNull Collection<? extends NarratableEntry> getNarratables() {
-        return this.components.isEmpty() ? List.of() : this.components.getFirst().getAllWidgets();
+        return this.components.isEmpty() ? List.of() : this.components.get(0).getAllWidgets();
     }
 
     @Override
@@ -211,7 +211,7 @@ public class SkillTreeWidget extends ScrollContainer2DWidget implements IWidget,
 
     @Override
     public List<IWidget> getWidgets() {
-        return this.components.isEmpty() ? List.of() : this.components.getFirst().getAllWidgets();
+        return this.components.isEmpty() ? List.of() : this.components.get(0).getAllWidgets();
     }
 
     @Override
@@ -247,7 +247,7 @@ public class SkillTreeWidget extends ScrollContainer2DWidget implements IWidget,
     public void extractTooltips(GuiGraphics guiGraphics, int mouseX, int mouseY) {
         if (this.isMouseOver(mouseX, mouseY)) {
             if (!this.components.isEmpty()) {
-                if (this.components.getFirst() instanceof SkillTreeMovingComponent skillTreeMovingComponent) {
+                if (this.components.get(0) instanceof SkillTreeMovingComponent skillTreeMovingComponent) {
                     skillTreeMovingComponent.extractTooltips(guiGraphics, mouseX, mouseY);
                 }
             }

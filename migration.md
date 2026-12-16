@@ -4,6 +4,58 @@ Breaking API changes and upgrade steps for mods built against UI Lib, ordered ne
 
 ---
 
+## 9.1.0-PR2 (Minecraft 1.21.1) → 2.0.0-PR1 (Minecraft 1.20.1)
+
+This is a backport: it describes what changes for code written against UI Lib `9.1.0-PR2` when it is moved to Minecraft 1.20.1.
+
+### Version & Dependency Requirements
+
+- **UI Lib:** `2.0.0-PR1`
+- **Minecraft:** `1.20.1`
+- **Java:** `17`
+- **Gradle:** `8.14.9`
+- **Fabric:** Fabric Loader `0.20.1`, Fabric API `0.92.13+1.20.1`, Fabric Loom (`fabric-loom`) `1.10.5`
+- **Forge:** `47.4.29`, ModDevGradle (`net.neoforged.moddev.legacyforge`) `2.0.150`
+
+NeoForge is replaced by Forge, so `uilib-neoforge` becomes `uilib-forge`. Neither loader runs on Mojang names: the Fabric jar uses intermediary names and the Forge jar SRG names. Depend on both with `modImplementation`. `uilib-common` keeps its Mojang names for common code.
+
+### Methods Owned by UI Lib
+
+All of them keep their `9.1.0-PR2` signatures, including `extractRenderState`, `extractRenderStateBase`, `extractTooltips`, `extractScrollbar`, `GuiSprites.blit` and the `uilib$` accessors.
+
+### Sprites
+
+Minecraft 1.20.1 has no GUI sprites, so UI Lib adds them:
+
+- Draw sprites with `GuiSprites.blit(guiGraphics, sprite, x, y, width, height)`. There is no `GuiGraphics#blitSprite`.
+- Your own files in `assets/<namespace>/textures/gui/sprites` and their `.mcmeta` files work unchanged.
+- `WidgetSprites` is `com.daqem.uilib.gui.widget.WidgetSprites`:
+
+```java
+// Before (9.1.0-PR2 / 1.21.1)
+import net.minecraft.client.gui.components.WidgetSprites;
+
+// After (2.0.0-PR1 / 1.20.1)
+import com.daqem.uilib.gui.widget.WidgetSprites;
+```
+
+These vanilla sprites are available: `widget/*` except `widget/slot_frame`, `advancements/*`, `recipe_book/*`, `toast/*` except `toast/movement_keys`, `toast/tutorial` and `toast/wooden_planks`, and `container/slot`. Other vanilla sprites show up as the missing texture. Bring your own file, or cut them out of a texture sheet with an `unstitch` source in your own `assets/uilib/atlases/gui.json`.
+
+### Backgrounds
+
+`renderBackground(GuiGraphics, int, int, float)` is now a method of `AbstractScreen` and `AbstractContainerScreen` instead of a vanilla one. `render` calls it, so do not call the vanilla `renderBackground(GuiGraphics)` yourself. Without a custom background, the vanilla 1.20.1 background is drawn.
+
+### Mouse Input
+
+- Minecraft 1.20.1 only has `mouseScrolled(double mouseX, double mouseY, double delta)`. UI Lib's scroll widgets still have `mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY)`, which is the one to override. Any other widget or screen has to override the vanilla method.
+- `AbstractScreen` and `AbstractContainerScreen` pass a release on to the widget that was pressed, like Minecraft 1.21.1 does. A vanilla 1.20.1 screen only tells the widget below the mouse.
+
+### `EditBoxWidget`
+
+The border is drawn inside the bounds of the widget, like on 1.21.1. A plain vanilla `EditBox` draws it one pixel outside of them. Neither `EditBoxWidget` nor `MultiLineEditBoxWidget` needs `tick()` to be called.
+
+---
+
 ## 23.1.0 (Minecraft 26.4) → 9.1.0-PR2 (Minecraft 1.21.1)
 
 This is a backport: it describes what changes for code written against UI Lib `23.1.0` when it is moved to Minecraft 1.21.1.

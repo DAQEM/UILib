@@ -5,11 +5,11 @@ import com.daqem.uilib.api.widget.skilltree.ISkillTreeItemWidget;
 import com.daqem.uilib.gui.component.skilltree.SkillTreeComponent;
 import com.daqem.uilib.gui.component.sprite.SpriteComponent;
 import com.daqem.uilib.gui.widget.CustomButtonWidget;
+import com.daqem.uilib.gui.widget.WidgetSprites;
 import com.daqem.uilib.skilltree.AbstractSkillTree;
 import com.daqem.uilib.skilltree.AbstractSkillTreeItem;
 import com.daqem.uilib.util.GuiSprites;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 
@@ -19,7 +19,7 @@ import java.util.List;
 public class TestSkillTreeComponent extends SpriteComponent {
 
     public TestSkillTreeComponent() {
-        super(0, 0, 200, 200, ResourceLocation.withDefaultNamespace("recipe_book/overlay_recipe"));
+        super(0, 0, 200, 200, new ResourceLocation("recipe_book/overlay_recipe"));
 
         TestSkillTreeItem rootItem = new TestSkillTreeItem(true, new ArrayList<>());
         TestSkillTreeItem childItem1 = new TestSkillTreeItem(false, new ArrayList<>());
@@ -72,8 +72,8 @@ public class TestSkillTreeComponent extends SpriteComponent {
 
         public TestSkillTreeItemWidget(ISkillTreeItem skillTreeItem) {
             super(0, 0, 32, 32, Component.empty(), new WidgetSprites(
-                    ResourceLocation.withDefaultNamespace("advancements/task_frame_obtained"),
-                    ResourceLocation.withDefaultNamespace("advancements/task_frame_unobtained")
+                    new ResourceLocation("advancements/task_frame_obtained"),
+                    new ResourceLocation("advancements/task_frame_unobtained")
             ));
             this.skillTreeItem = skillTreeItem;
         }
@@ -82,7 +82,7 @@ public class TestSkillTreeComponent extends SpriteComponent {
         public void extractTooltips(GuiGraphics guiGraphics, int mouseX, int mouseY) {
             GuiSprites.blit(
                     guiGraphics,
-                    ResourceLocation.withDefaultNamespace("advancements/title_box"),
+                    new ResourceLocation("advancements/title_box"),
                     getX() - 5,
                     getY() + 5,
                     getWidth() + 100,
@@ -90,7 +90,7 @@ public class TestSkillTreeComponent extends SpriteComponent {
             );
             GuiSprites.blit(
                     guiGraphics,
-                    ResourceLocation.withDefaultNamespace("advancements/task_frame_obtained"),
+                    new ResourceLocation("advancements/task_frame_obtained"),
                     getX(),
                     getY(),
                     getWidth(),

@@ -1,0 +1,92 @@
+plugins {
+    id 'multiloader-common'
+    id 'net.neoforged.moddev.legacyforge'
+}
+
+legacyForge {
+    version = "${minecraft_version}-${forge_version}"
+    // Automatically enable AccessTransformers if the file exists
+    def at = project(':common').file('src/main/resources/META-INF/accesstransformer.cfg')
+    if (at.exists()) {
+        accessTransformers.from(at.absolutePath)
+    }
+    parchment {
+        minecraftVersion = parchment_minecraft
+        mappingsVersion = parchment_version
+    }
+    runs {
+        configureEach {
+            systemProperty('forge.enabledGameTestNamespaces', "uilib_test")
+            ideName = "Forge Test ${it.name.capitalize()} (${project.path})" // Unify the run config names with fabric
+        }
+        client {
+            client()
+            gameDirectory = this.mkdir(this.file("runs/client"))
+        }
+        data {
+            data()
+            gameDirectory = this.mkdir(this.file("runs/data"))
+            programArguments.addAll '--mod', "uilib_test", '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
+        }
+        server {
+            server()
+            gameDirectory = this.mkdir(this.file("runs/server"))
+        }
+    }
+    mods {
+        "uilib_test" {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+sourceSets.main.resources { srcDir 'src/generated/resources' }
+
+// Create custom configurations to merge testmod-common safely
+configurations {
+    testCommonJava { canBeResolved = true }
+    testCommonResources { canBeResolved = true }
+}
+
+dependencies {
+    implementation project(':forge')
+
+    compileOnly(project(':testmod-common')) {
+        def loaderAttribute = Attribute.of('io.github.mcgradleconventions.loader', String)
+        attributes {
+            attribute(loaderAttribute, 'common')
+        }
+    }
+    testCommonJava project(path: ':testmod-common', configuration: 'commonJava')
+    testCommonResources project(path: ':testmod-common', configuration: 'commonResources')
+}
+
+// Inject testmod-common sources into this project's compilation
+tasks.named('compileJava', JavaCompile) {
+    dependsOn(configurations.testCommonJava)
+    source(configurations.testCommonJava)
+}
+
+processResources {
+    dependsOn(configurations.testCommonResources)
+    from(configurations.testCommonResources)
+}
+
+// Implement mcgradleconventions loader attribute
+def loaderAttribute = Attribute.of('io.github.mcgradleconventions.loader', String)
+['apiElements', 'runtimeElements', 'sourcesElements'].each { variant ->
+    configurations.named("$variant") {
+        attributes {
+            attribute(loaderAttribute, 'forge')
+        }
+    }
+}
+sourceSets.configureEach {
+    [it.compileClasspathConfigurationName, it.runtimeClasspathConfigurationName].each { variant ->
+        configurations.named("$variant") {
+            attributes {
+                attribute(loaderAttribute, 'forge')
+            }
+        }
+    }
+}

@@ -15,7 +15,7 @@ public class TestComponent extends AbstractComponent {
 
         TestSpriteComponent spriteComponent = new TestSpriteComponent(-10, -10, 220, 220);
 
-        SpriteComponent slotSpriteComponent = new SpriteComponent(0, 0, 18, 18, ResourceLocation.withDefaultNamespace("container/slot"));
+        SpriteComponent slotSpriteComponent = new SpriteComponent(0, 0, 18, 18, new ResourceLocation("container/slot"));
         ItemComponent itemComponent = new ItemComponent(1, 1, Items.BARRIER.getDefaultInstance().copyWithCount(16), true);
 
         this.addComponent(spriteComponent);

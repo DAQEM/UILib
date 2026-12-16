@@ -69,7 +69,7 @@ public class SkillTreePositioner {
             }
 
             this.executeShifts();
-            float f = (this.children.getFirst().y + this.children.getLast().y) / 2.0F;
+            float f = (this.children.get(0).y + this.children.get(this.children.size() - 1).y) / 2.0F;
             if (this.previousSibling != null) {
                 this.y = this.previousSibling.y + 1.0F;
                 this.mod = this.y - f;
@@ -122,7 +122,7 @@ public class SkillTreePositioner {
         if (this.thread != null) {
             return this.thread;
         } else {
-            return !this.children.isEmpty() ? this.children.getFirst() : null;
+            return !this.children.isEmpty() ? this.children.get(0) : null;
         }
     }
 
@@ -131,7 +131,7 @@ public class SkillTreePositioner {
         if (this.thread != null) {
             return this.thread;
         } else {
-            return !this.children.isEmpty() ? this.children.getLast() : null;
+            return !this.children.isEmpty() ? this.children.get(this.children.size() - 1) : null;
         }
     }
 
@@ -142,7 +142,7 @@ public class SkillTreePositioner {
             SkillTreePositioner skillTreePositioner = this;
             SkillTreePositioner skillTreePositioner2 = this;
             SkillTreePositioner skillTreePositioner3 = this.previousSibling;
-            SkillTreePositioner skillTreePositioner4 = this.parent.children.getFirst();
+            SkillTreePositioner skillTreePositioner4 = this.parent.children.get(0);
             float f = this.mod;
             float g = this.mod;
             float h = skillTreePositioner3.mod;

@@ -321,7 +321,8 @@ public abstract class AbstractComponent implements IComponent {
 
     @Override
     public void render(@NotNull GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
-        if (Minecraft.getInstance().screen instanceof Screen screen) {
+        Screen screen = Minecraft.getInstance().screen;
+        if (screen != null) {
             extractRenderStateBase(guiGraphics, mouseX, mouseY, partialTick, screen.width, screen.height);
         }
     }

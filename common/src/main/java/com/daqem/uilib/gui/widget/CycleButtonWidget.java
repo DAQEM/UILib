@@ -65,7 +65,7 @@ public class CycleButtonWidget<T> extends CycleButton<T> implements IWidget {
     }
 
     /**
-     * What the button shows as its label. Replaces {@code CycleButton.DisplayState}, which 1.21.1 does not have.
+     * What the button shows as its label. Replaces {@code CycleButton.DisplayState}, which 1.20.1 does not have.
      */
     public enum DisplayState {
         NAME_AND_VALUE,
@@ -75,7 +75,7 @@ public class CycleButtonWidget<T> extends CycleButton<T> implements IWidget {
 
     /**
      * Picks the sprite for a value, or {@code null} for the default button sprite. Replaces
-     * {@code CycleButton.SpriteSupplier}, which 1.21.1 does not have.
+     * {@code CycleButton.SpriteSupplier}, which 1.20.1 does not have.
      */
     @FunctionalInterface
     public interface SpriteSupplier<T> {
