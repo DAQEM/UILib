@@ -1,3 +1,8 @@
 accessWidener   v2  named
 
-accessible field net/minecraft/client/gui/screens/Screen initialized Z
+accessible method net/minecraft/client/gui/components/CycleButton <init> (IIIILnet/minecraft/network/chat/Component;Lnet/minecraft/network/chat/Component;ILjava/lang/Object;Lnet/minecraft/client/gui/components/CycleButton$ValueListSupplier;Ljava/util/function/Function;Ljava/util/function/Function;Lnet/minecraft/client/gui/components/CycleButton$OnValueChange;Lnet/minecraft/client/OptionInstance$TooltipSupplier;Z)V
+accessible field net/minecraft/client/gui/components/MultiLineEditBox textField Lnet/minecraft/client/gui/components/MultilineTextField;
+accessible class net/minecraft/client/gui/components/MultilineTextField$StringView
+accessible method net/minecraft/client/gui/components/AbstractScrollWidget renderScrollBar (Lnet/minecraft/client/gui/GuiGraphics;)V
+extendable method net/minecraft/client/gui/components/EditBox onValueChange (Ljava/lang/String;)V
+accessible field net/minecraft/client/gui/components/EditBox frame I

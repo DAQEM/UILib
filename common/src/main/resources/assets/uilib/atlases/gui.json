@@ -1,0 +1,193 @@
+{
+  "sources": [
+    {
+      "type": "unstitch",
+      "resource": "minecraft:gui/advancements/tabs",
+      "divisor_x": 256,
+      "divisor_y": 256,
+      "regions": [
+        { "sprite": "minecraft:advancements/tab_above_left", "x": 0, "y": 0, "width": 28, "height": 32 },
+        { "sprite": "minecraft:advancements/tab_above_left_selected", "x": 0, "y": 32, "width": 28, "height": 32 },
+        { "sprite": "minecraft:advancements/tab_above_middle", "x": 28, "y": 0, "width": 28, "height": 32 },
+        { "sprite": "minecraft:advancements/tab_above_middle_selected", "x": 28, "y": 32, "width": 28, "height": 32 },
+        { "sprite": "minecraft:advancements/tab_above_right", "x": 56, "y": 0, "width": 28, "height": 32 },
+        { "sprite": "minecraft:advancements/tab_above_right_selected", "x": 56, "y": 32, "width": 28, "height": 32 },
+        { "sprite": "minecraft:advancements/tab_below_left", "x": 84, "y": 0, "width": 28, "height": 32 },
+        { "sprite": "minecraft:advancements/tab_below_left_selected", "x": 84, "y": 32, "width": 28, "height": 32 },
+        { "sprite": "minecraft:advancements/tab_below_middle", "x": 112, "y": 0, "width": 28, "height": 32 },
+        { "sprite": "minecraft:advancements/tab_below_middle_selected", "x": 112, "y": 32, "width": 28, "height": 32 },
+        { "sprite": "minecraft:advancements/tab_below_right", "x": 140, "y": 0, "width": 28, "height": 32 },
+        { "sprite": "minecraft:advancements/tab_below_right_selected", "x": 140, "y": 32, "width": 28, "height": 32 },
+        { "sprite": "minecraft:advancements/tab_left_bottom", "x": 64, "y": 64, "width": 32, "height": 28 },
+        { "sprite": "minecraft:advancements/tab_left_bottom_selected", "x": 64, "y": 92, "width": 32, "height": 28 },
+        { "sprite": "minecraft:advancements/tab_left_middle", "x": 32, "y": 64, "width": 32, "height": 28 },
+        { "sprite": "minecraft:advancements/tab_left_middle_selected", "x": 32, "y": 92, "width": 32, "height": 28 },
+        { "sprite": "minecraft:advancements/tab_left_top", "x": 0, "y": 64, "width": 32, "height": 28 },
+        { "sprite": "minecraft:advancements/tab_left_top_selected", "x": 0, "y": 92, "width": 32, "height": 28 },
+        { "sprite": "minecraft:advancements/tab_right_bottom", "x": 160, "y": 64, "width": 32, "height": 28 },
+        { "sprite": "minecraft:advancements/tab_right_bottom_selected", "x": 160, "y": 92, "width": 32, "height": 28 },
+        { "sprite": "minecraft:advancements/tab_right_middle", "x": 128, "y": 64, "width": 32, "height": 28 },
+        { "sprite": "minecraft:advancements/tab_right_middle_selected", "x": 128, "y": 92, "width": 32, "height": 28 },
+        { "sprite": "minecraft:advancements/tab_right_top", "x": 96, "y": 64, "width": 32, "height": 28 },
+        { "sprite": "minecraft:advancements/tab_right_top_selected", "x": 96, "y": 92, "width": 32, "height": 28 }
+      ]
+    },
+    {
+      "type": "unstitch",
+      "resource": "minecraft:gui/advancements/widgets",
+      "divisor_x": 256,
+      "divisor_y": 256,
+      "regions": [
+        { "sprite": "minecraft:advancements/box_obtained", "x": 0, "y": 0, "width": 200, "height": 26 },
+        { "sprite": "minecraft:advancements/box_unobtained", "x": 0, "y": 26, "width": 200, "height": 26 },
+        { "sprite": "minecraft:advancements/challenge_frame_obtained", "x": 26, "y": 128, "width": 26, "height": 26 },
+        { "sprite": "minecraft:advancements/challenge_frame_unobtained", "x": 26, "y": 154, "width": 26, "height": 26 },
+        { "sprite": "minecraft:advancements/goal_frame_obtained", "x": 52, "y": 128, "width": 26, "height": 26 },
+        { "sprite": "minecraft:advancements/goal_frame_unobtained", "x": 52, "y": 154, "width": 26, "height": 26 },
+        { "sprite": "minecraft:advancements/task_frame_obtained", "x": 0, "y": 128, "width": 26, "height": 26 },
+        { "sprite": "minecraft:advancements/task_frame_unobtained", "x": 0, "y": 154, "width": 26, "height": 26 },
+        { "sprite": "minecraft:advancements/title_box", "x": 0, "y": 52, "width": 200, "height": 26 }
+      ]
+    },
+    {
+      "type": "unstitch",
+      "resource": "minecraft:gui/book",
+      "divisor_x": 256,
+      "divisor_y": 256,
+      "regions": [
+        { "sprite": "minecraft:widget/page_backward", "x": 0, "y": 205, "width": 23, "height": 13 },
+        { "sprite": "minecraft:widget/page_backward_highlighted", "x": 23, "y": 205, "width": 23, "height": 13 },
+        { "sprite": "minecraft:widget/page_forward", "x": 0, "y": 192, "width": 23, "height": 13 },
+        { "sprite": "minecraft:widget/page_forward_highlighted", "x": 23, "y": 192, "width": 23, "height": 13 }
+      ]
+    },
+    {
+      "type": "unstitch",
+      "resource": "minecraft:gui/checkbox",
+      "divisor_x": 64,
+      "divisor_y": 64,
+      "regions": [
+        { "sprite": "minecraft:widget/checkbox", "x": 0, "y": 0, "width": 20, "height": 20 },
+        { "sprite": "minecraft:widget/checkbox_highlighted", "x": 20, "y": 0, "width": 20, "height": 20 },
+        { "sprite": "minecraft:widget/checkbox_selected", "x": 0, "y": 20, "width": 20, "height": 20 },
+        { "sprite": "minecraft:widget/checkbox_selected_highlighted", "x": 20, "y": 20, "width": 20, "height": 20 }
+      ]
+    },
+    {
+      "type": "unstitch",
+      "resource": "minecraft:gui/container/stats_icons",
+      "divisor_x": 128,
+      "divisor_y": 128,
+      "regions": [
+        { "sprite": "minecraft:container/slot", "x": 0, "y": 0, "width": 18, "height": 18 }
+      ]
+    },
+    {
+      "type": "unstitch",
+      "resource": "minecraft:gui/recipe_book",
+      "divisor_x": 256,
+      "divisor_y": 256,
+      "regions": [
+        { "sprite": "minecraft:recipe_book/crafting_overlay", "x": 152, "y": 78, "width": 24, "height": 24 },
+        { "sprite": "minecraft:recipe_book/crafting_overlay_disabled", "x": 178, "y": 78, "width": 24, "height": 24 },
+        { "sprite": "minecraft:recipe_book/crafting_overlay_disabled_highlighted", "x": 178, "y": 104, "width": 24, "height": 24 },
+        { "sprite": "minecraft:recipe_book/crafting_overlay_highlighted", "x": 152, "y": 104, "width": 24, "height": 24 },
+        { "sprite": "minecraft:recipe_book/filter_disabled", "x": 152, "y": 41, "width": 26, "height": 16 },
+        { "sprite": "minecraft:recipe_book/filter_disabled_highlighted", "x": 152, "y": 59, "width": 26, "height": 16 },
+        { "sprite": "minecraft:recipe_book/filter_enabled", "x": 180, "y": 41, "width": 26, "height": 16 },
+        { "sprite": "minecraft:recipe_book/filter_enabled_highlighted", "x": 180, "y": 59, "width": 26, "height": 16 },
+        { "sprite": "minecraft:recipe_book/furnace_filter_disabled", "x": 152, "y": 182, "width": 26, "height": 16 },
+        { "sprite": "minecraft:recipe_book/furnace_filter_disabled_highlighted", "x": 152, "y": 200, "width": 26, "height": 16 },
+        { "sprite": "minecraft:recipe_book/furnace_filter_enabled", "x": 180, "y": 182, "width": 26, "height": 16 },
+        { "sprite": "minecraft:recipe_book/furnace_filter_enabled_highlighted", "x": 180, "y": 200, "width": 26, "height": 16 },
+        { "sprite": "minecraft:recipe_book/furnace_overlay", "x": 152, "y": 130, "width": 24, "height": 24 },
+        { "sprite": "minecraft:recipe_book/furnace_overlay_disabled", "x": 178, "y": 130, "width": 24, "height": 24 },
+        { "sprite": "minecraft:recipe_book/furnace_overlay_disabled_highlighted", "x": 178, "y": 156, "width": 24, "height": 24 },
+        { "sprite": "minecraft:recipe_book/furnace_overlay_highlighted", "x": 152, "y": 156, "width": 24, "height": 24 },
+        { "sprite": "minecraft:recipe_book/overlay_recipe", "x": 82, "y": 208, "width": 32, "height": 32 },
+        { "sprite": "minecraft:recipe_book/page_backward", "x": 14, "y": 208, "width": 12, "height": 17 },
+        { "sprite": "minecraft:recipe_book/page_backward_highlighted", "x": 14, "y": 226, "width": 12, "height": 17 },
+        { "sprite": "minecraft:recipe_book/page_forward", "x": 1, "y": 208, "width": 12, "height": 17 },
+        { "sprite": "minecraft:recipe_book/page_forward_highlighted", "x": 1, "y": 226, "width": 12, "height": 17 },
+        { "sprite": "minecraft:recipe_book/slot_craftable", "x": 29, "y": 206, "width": 25, "height": 25 },
+        { "sprite": "minecraft:recipe_book/slot_many_craftable", "x": 29, "y": 231, "width": 25, "height": 25 },
+        { "sprite": "minecraft:recipe_book/slot_many_uncraftable", "x": 54, "y": 231, "width": 25, "height": 25 },
+        { "sprite": "minecraft:recipe_book/slot_uncraftable", "x": 54, "y": 206, "width": 25, "height": 25 },
+        { "sprite": "minecraft:recipe_book/tab", "x": 153, "y": 2, "width": 35, "height": 27 },
+        { "sprite": "minecraft:recipe_book/tab_selected", "x": 188, "y": 2, "width": 35, "height": 27 }
+      ]
+    },
+    {
+      "type": "unstitch",
+      "resource": "minecraft:gui/recipe_button",
+      "divisor_x": 256,
+      "divisor_y": 256,
+      "regions": [
+        { "sprite": "minecraft:recipe_book/button", "x": 0, "y": 0, "width": 20, "height": 18 },
+        { "sprite": "minecraft:recipe_book/button_highlighted", "x": 0, "y": 19, "width": 20, "height": 18 }
+      ]
+    },
+    {
+      "type": "unstitch",
+      "resource": "minecraft:gui/slider",
+      "divisor_x": 256,
+      "divisor_y": 256,
+      "regions": [
+        { "sprite": "minecraft:widget/slider", "x": 0, "y": 0, "width": 200, "height": 20 },
+        { "sprite": "minecraft:widget/slider_handle", "x": 0, "y": 40, "width": 200, "height": 20 },
+        { "sprite": "minecraft:widget/slider_handle_highlighted", "x": 0, "y": 60, "width": 200, "height": 20 },
+        { "sprite": "minecraft:widget/slider_highlighted", "x": 0, "y": 20, "width": 200, "height": 20 }
+      ]
+    },
+    {
+      "type": "unstitch",
+      "resource": "minecraft:gui/tab_button",
+      "divisor_x": 256,
+      "divisor_y": 256,
+      "regions": [
+        { "sprite": "minecraft:widget/tab", "x": 0, "y": 48, "width": 130, "height": 24 },
+        { "sprite": "minecraft:widget/tab_highlighted", "x": 0, "y": 72, "width": 130, "height": 24 },
+        { "sprite": "minecraft:widget/tab_selected", "x": 0, "y": 0, "width": 130, "height": 24 },
+        { "sprite": "minecraft:widget/tab_selected_highlighted", "x": 0, "y": 24, "width": 130, "height": 24 }
+      ]
+    },
+    {
+      "type": "unstitch",
+      "resource": "minecraft:gui/toasts",
+      "divisor_x": 256,
+      "divisor_y": 256,
+      "regions": [
+        { "sprite": "minecraft:toast/advancement", "x": 0, "y": 0, "width": 160, "height": 32 },
+        { "sprite": "minecraft:toast/mouse", "x": 196, "y": 0, "width": 20, "height": 20 },
+        { "sprite": "minecraft:toast/recipe", "x": 0, "y": 32, "width": 160, "height": 32 },
+        { "sprite": "minecraft:toast/recipe_book", "x": 176, "y": 20, "width": 20, "height": 20 },
+        { "sprite": "minecraft:toast/right_click", "x": 236, "y": 20, "width": 20, "height": 20 },
+        { "sprite": "minecraft:toast/social_interactions", "x": 216, "y": 20, "width": 20, "height": 20 },
+        { "sprite": "minecraft:toast/system", "x": 0, "y": 64, "width": 160, "height": 32 },
+        { "sprite": "minecraft:toast/tree", "x": 216, "y": 0, "width": 20, "height": 20 }
+      ]
+    },
+    {
+      "type": "unstitch",
+      "resource": "minecraft:gui/widgets",
+      "divisor_x": 256,
+      "divisor_y": 256,
+      "regions": [
+        { "sprite": "minecraft:widget/button", "x": 0, "y": 66, "width": 200, "height": 20 },
+        { "sprite": "minecraft:widget/button_disabled", "x": 0, "y": 46, "width": 200, "height": 20 },
+        { "sprite": "minecraft:widget/button_highlighted", "x": 0, "y": 86, "width": 200, "height": 20 },
+        { "sprite": "minecraft:widget/locked_button", "x": 0, "y": 146, "width": 20, "height": 20 },
+        { "sprite": "minecraft:widget/locked_button_disabled", "x": 0, "y": 186, "width": 20, "height": 20 },
+        { "sprite": "minecraft:widget/locked_button_highlighted", "x": 0, "y": 166, "width": 20, "height": 20 },
+        { "sprite": "minecraft:widget/unlocked_button", "x": 20, "y": 146, "width": 20, "height": 20 },
+        { "sprite": "minecraft:widget/unlocked_button_disabled", "x": 20, "y": 186, "width": 20, "height": 20 },
+        { "sprite": "minecraft:widget/unlocked_button_highlighted", "x": 20, "y": 166, "width": 20, "height": 20 }
+      ]
+    },
+    {
+      "type": "directory",
+      "source": "gui/sprites",
+      "prefix": ""
+    }
+  ]
+}
