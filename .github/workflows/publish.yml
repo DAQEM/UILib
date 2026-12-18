@@ -61,6 +61,7 @@ jobs:
       - name: Publish to GitHub Releases
         uses: ncipollo/release-action@v1
         with:
+          commit: ${{ github.sha }}
           artifacts: |
             fabric/build/libs/*.jar
             forge/build/libs/*.jar
