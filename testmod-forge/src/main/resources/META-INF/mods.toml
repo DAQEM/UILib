@@ -1,0 +1,19 @@
+modLoader = "javafml"
+loaderVersion = "[47,)"
+license = "Apache-2.0"
+
+[[mods]]
+modId = "uilib_test"
+version = "1.0.0"
+displayName = "UI Lib Test"
+authors = "DAQEM"
+description = '''
+A test mod for the UI library.
+'''
+
+[[dependencies.uilib_test]]
+modId = "uilib"
+mandatory = true
+versionRange = "[2.0.0,)"
+ordering = "AFTER"
+side = "BOTH"
