@@ -4,9 +4,9 @@ All notable changes to UI Lib are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [2.0.0-PR1] - 2026-12-16
+## [2.0.0] - 2026-12-18
 
-Backport of UI Lib 9.1.0-PR2 (Minecraft 1.21.1) to Minecraft 1.20.1 on Fabric and Forge. See `migration.md` for the API differences.
+Backport of UI Lib 9.1.0 (Minecraft 1.21.1) to Minecraft 1.20.1 on Fabric and Forge. See `migration.md` for the API differences.
 
 ### Added
 - Added a GUI sprite atlas (`client.sprite.GuiSpriteManager`), because Minecraft 1.20.1 has neither the atlas nor `GuiGraphics#blitSprite`. Sprites in `assets/<namespace>/textures/gui/sprites` and their `gui.scaling` metadata (`stretch`, `tile`, `nine_slice`) work like on newer versions.
@@ -27,7 +27,7 @@ Backport of UI Lib 9.1.0-PR2 (Minecraft 1.21.1) to Minecraft 1.20.1 on Fabric an
 ### Fixed
 - Fixed clicks in a `MultiLineEditBoxWidget` not moving the cursor, which is a bug in Minecraft 1.20.1.
 
-## [9.1.0-PR2] - 2026-12-15
+## [9.1.0] - 2026-12-18
 
 Backport of UI Lib 23.1.0 (Minecraft 26.4) to Minecraft 1.21.1. See `migration.md` for the API differences.
 
@@ -35,7 +35,7 @@ Backport of UI Lib 23.1.0 (Minecraft 26.4) to Minecraft 1.21.1. See `migration.m
 - Added `gui.widget.AbstractScrollArea` (with `ScrollbarSettings`) and `gui.widget.AbstractContainerWidget`, because the scrollable vanilla classes of the same name do not exist in Minecraft 1.21.1.
 - Added `CycleButtonWidget.DisplayState`, `CycleButtonWidget.SpriteSupplier` and `CycleButtonWidget#resetValue()` in place of the missing vanilla `CycleButton` equivalents.
 - Added `util.GuiSprites` for drawing sprites with blending enabled.
-- Added `.github/workflows/publish-snapshot.yml`, which publishes `-PR` versions from `1.21.1-snapshot` to the DAQEM Maven snapshots repository.
+- Added `.github/workflows/publish-snapshot.yml`, which publishes snapshots from `1.21.1-snapshot` to the DAQEM Maven snapshots repository.
 
 ### Changed
 - Ported UI Lib and `testmod` from Minecraft 26.4 to Minecraft 1.21.1 and Java 21 (Fabric API `0.116.19+1.21.1`, Fabric Loader `0.20.1`, Fabric Loom Remap `1.17.21`, NeoForge `21.1.268`, NeoForm `1.21.1-20240808.144430`, Parchment `2024.11.17`, ModDevGradle `2.0.150`, Gradle `9.9.4`).
