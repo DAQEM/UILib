@@ -1,35 +1,28 @@
 modLoader = "javafml"
 loaderVersion = "[47,)"
-#issueTrackerURL = ""
-license = "Apache-2.0"
+issueTrackerURL = "${mod_repository}/issues"
+license = "${mod_license}"
 
 [[mods]]
-modId = "uilib"
+modId = "${mod_id}"
 version = "${version}"
-displayName = "UI Lib"
-authors = "DAQEM"
-description = '''
-A user interface library for Minecarft modding.
-'''
-#logoFile = ""
+displayName = "${mod_name}"
+authors = "${mod_author}"
+credits = "${mod_author}"
+description = "${mod_description}"
+# UI Lib only does something on the client, so both sides can join each other without it
+displayTest = "IGNORE_ALL_VERSION"
 
-[[dependencies.uilib]]
+[[dependencies.${mod_id}]]
 modId = "forge"
 mandatory = true
 versionRange = "[47,)"
 ordering = "NONE"
 side = "BOTH"
 
-[[dependencies.uilib]]
+[[dependencies.${mod_id}]]
 modId = "minecraft"
 mandatory = true
-versionRange = "[1.20.1,)"
+versionRange = "[${minecraft_version}]"
 ordering = "NONE"
-side = "BOTH"
-
-[[dependencies.uilib]]
-modId = "architectury"
-mandatory = true
-versionRange = "[9.1.12,)"
-ordering = "AFTER"
 side = "BOTH"

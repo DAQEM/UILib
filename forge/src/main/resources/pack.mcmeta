@@ -1,6 +1,6 @@
 {
   "pack": {
-    "description": "UI Lib",
+    "description": "${mod_name}",
     "pack_format": 15
   }
 }
