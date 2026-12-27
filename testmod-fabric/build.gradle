@@ -17,6 +17,7 @@ dependencies {
     }
     modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
+    modImplementation "com.daqem.knot:knot-fabric:${project.knot_version}"
 
     implementation project(path: ':fabric', configuration: 'namedElements')
 
