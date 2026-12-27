@@ -15,6 +15,7 @@ dependencies {
     implementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
 
     implementation project(':fabric')
+    implementation "com.daqem.knot:knot-fabric:${project.knot_version}"
 
     compileOnly(project(':testmod-common')) {
         def loaderAttribute = Attribute.of('io.github.mcgradleconventions.loader', String)
