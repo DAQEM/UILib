@@ -61,6 +61,8 @@ jar {
 }
 
 dependencies {
+    modImplementation "com.daqem.knot:knot-forge:${project.knot_version}"
+    reobfRuntimeElements "com.daqem.knot:knot-forge:${project.knot_version}"
     annotationProcessor "org.spongepowered:mixin:${mixin_version}:processor"
 }
 

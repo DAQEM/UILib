@@ -81,6 +81,7 @@ processResources {
             "mod_license"          : project.mod_license,
             "mod_website"          : project.mod_website,
             "mod_repository"       : project.mod_repository,
+            "knot_version"         : project.knot_version,
             "minecraft_version"    : project.minecraft_version,
             "java_version"         : project.java_version,
             "fabric_loader_version": project.fabric_loader_version,

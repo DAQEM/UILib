@@ -21,6 +21,7 @@ legacyForge {
 }
 
 dependencies {
+    implementation "com.daqem.knot:knot-common:${project.knot_version}"
     compileOnly project(':common')
 
     compileOnly "org.spongepowered:mixin:${mixin_version}"

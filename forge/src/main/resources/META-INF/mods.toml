@@ -26,3 +26,10 @@ mandatory = true
 versionRange = "[${minecraft_version}]"
 ordering = "NONE"
 side = "BOTH"
+
+[[dependencies.${mod_id}]]
+modId = "knot"
+mandatory = true
+versionRange = "[${knot_version},)"
+ordering = "AFTER"
+side = "BOTH"

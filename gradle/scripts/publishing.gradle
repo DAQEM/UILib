@@ -19,6 +19,7 @@ publishMods {
             projectId = rootProject.curse_forge_project_id
 
             minecraftVersionList(rootProject.supported_minecraft_versions)
+            requires("knot")
             javaVersions.add(JavaVersion.VERSION_17)
 
             client = true
@@ -33,6 +34,7 @@ publishMods {
             projectId = rootProject.modrinth_project_id
 
             minecraftVersionList(rootProject.supported_minecraft_versions)
+            requires("knot")
         }
     }
 }

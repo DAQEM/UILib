@@ -24,6 +24,7 @@
   ],
   "accessWidener": "uilib.accesswidener",
   "depends": {
+    "knot": ">=${knot_version}",
     "fabric-api": "*",
     "minecraft": "${minecraft_version}",
     "java": ">=${java_version}"

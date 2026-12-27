@@ -10,6 +10,7 @@ configurations {
 }
 
 dependencies {
+    modImplementation "com.daqem.knot:knot-fabric:${project.knot_version}"
     minecraft "com.mojang:minecraft:${minecraft_version}"
     mappings loom.layered {
         officialMojangMappings()
