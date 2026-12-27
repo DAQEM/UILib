@@ -28,6 +28,10 @@ repositories {
         name = 'BlameJared'
         url = 'https://maven.blamejared.com'
     }
+    maven {
+        name = 'DAQEM'
+        url = 'https://maven.daqem.com/releases'
+    }
 }
 
 sourcesJar {
