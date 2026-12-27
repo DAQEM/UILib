@@ -1,8 +1,14 @@
 package com.daqem.uilib.test;
 
+import com.daqem.knot.Knot;
+import com.daqem.knot.events.EventResult;
+import com.daqem.uilib.api.widget.IInputValidatable;
+import com.daqem.uilib.test.client.gui.TestScreen;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.logging.LogUtils;
 import net.minecraft.client.KeyMapping;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
@@ -17,7 +23,21 @@ public class TestMod {
     public static final KeyMapping OPEN_TEST_MENU = new KeyMapping("key.uilib_test.open_test_menu", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, UI_LIB_CATEGORY);
 
     public static void init() {
-
+        Knot.KEY_MAPPING_REGISTRY.register(OPEN_TEST_MENU);
+        Knot.Events.Client.RAW_INPUT_KEY_PRESSED.register((client, keyCode, scanCode, action, modifiers) -> {
+            if (action == InputConstants.PRESS && OPEN_TEST_MENU.matches(new KeyEvent(keyCode, scanCode, modifiers))) {
+                Screen screen = client.gui.screen();
+                if (screen instanceof TestScreen testScreen) {
+                    if (testScreen.getFocused() instanceof IInputValidatable) {
+                        return EventResult.PASS;
+                    }
+                    client.gui.setScreen(null);
+                } else if (screen == null) {
+                    client.gui.setScreen(new TestScreen());
+                }
+            }
+            return EventResult.PASS;
+        });
     }
 
     public static Identifier getId(String id) {
