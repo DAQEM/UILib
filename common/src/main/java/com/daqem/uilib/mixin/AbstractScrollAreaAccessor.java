@@ -10,4 +10,7 @@ public interface AbstractScrollAreaAccessor extends IScrollAreaAccessor {
 
     @Accessor("scrolling")
     boolean uilib$isScrolling();
+
+    @Accessor("scrolling")
+    void uilib$setScrolling(boolean scrolling);
 }
