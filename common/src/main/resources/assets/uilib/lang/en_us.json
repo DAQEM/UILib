@@ -12,6 +12,7 @@
   "uilib.widget.validation_error.invalid_registry_value": "This value in this field is not in the registry",
   "uilib.widget.validation_error.duplicate_key": "This key is already in use",
   "uilib.widget.validation_error.empty_key": "This field cannot be empty",
+  "uilib.graph.help": "%s of %s selected. Space cycles nodes. Arrows move the selection or pan.",
   "uilib.hud.help": "Drag or use arrows to move • Tab selects • Space toggles visibility • Shift + ↑/↓ scales • Shift + ←/→ adjusts opacity",
   "uilib.hud.empty": "No HUD elements",
   "uilib.hud.status": "%s  (%s, %s)  Scale %s%%  Opacity %s%%  %s"
