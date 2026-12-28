@@ -1,5 +1,6 @@
 package com.daqem.uilib.gui.widget;
 
+import com.daqem.uilib.gui.component.InputComponent;
 import com.daqem.uilib.api.IParent;
 import com.daqem.uilib.api.component.IComponent;
 import com.daqem.uilib.api.widget.IWidget;
@@ -103,12 +104,12 @@ public class ScrollContainerWidget extends AbstractContainerWidget implements IW
 
     @Override
     public @NotNull List<? extends GuiEventListener> children() {
-        return getWidgets();
+        return InputComponent.hitOrder(components);
     }
 
     @Override
     public @NotNull Collection<? extends NarratableEntry> getNarratables() {
-        return getWidgets();
+        return children().stream().filter(NarratableEntry.class::isInstance).map(NarratableEntry.class::cast).toList();
     }
 
     @Override

@@ -1,5 +1,6 @@
 package com.daqem.uilib.gui;
 
+import com.daqem.uilib.gui.component.InputComponent;
 import com.daqem.uilib.api.background.IBackground;
 import com.daqem.uilib.api.component.IComponent;
 import com.daqem.uilib.api.screen.IScreen;
@@ -33,7 +34,7 @@ public class AbstractScreen extends Screen implements IScreen {
             List<GuiEventListener> combined = new ArrayList<>(widgets);
             for (Renderable renderable : screenAccessor.uilib$getRenderables()) {
                 if (renderable instanceof IComponent component) {
-                    combined.addAll(component.getAllWidgets());
+                    combined.addAll(InputComponent.hitOrder(List.of(component)));
                 }
             }
             return List.copyOf(combined);

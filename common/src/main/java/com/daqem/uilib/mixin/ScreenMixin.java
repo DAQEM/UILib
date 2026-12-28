@@ -10,11 +10,8 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
-import java.lang.classfile.Opcode;
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 
 @Mixin(Screen.class)
 public abstract class ScreenMixin {
@@ -24,7 +21,7 @@ public abstract class ScreenMixin {
     private List<NarratableEntry> narratables;
 
     @Redirect(
-            method = "*",
+            method = "updateNarratedWidget",
             at = @At(
                     value = "FIELD",
                     target = "Lnet/minecraft/client/gui/screens/Screen;narratables:Ljava/util/List;",
@@ -33,13 +30,13 @@ public abstract class ScreenMixin {
     )
     private List<NarratableEntry> redirectNarratables(Screen instance) {
         if ((Screen) (Object) this instanceof IScreen screen) {
-            Set<NarratableEntry> widgets = new HashSet<>(narratables);
+            List<NarratableEntry> widgets = new ArrayList<>();
             for (GuiEventListener widget : screen.children()) {
                 if (widget instanceof NarratableEntry narratableEntry) {
                     widgets.add(narratableEntry);
                 }
             }
-            return new ArrayList<>(widgets);
+            return widgets;
         }
         return narratables;
     }
