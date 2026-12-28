@@ -7,6 +7,7 @@
     "AbstractScrollAreaAccessor",
     "AbstractWidgetMixin",
     "EditBoxMixin",
+    "MultiLineEditBoxAccessor",
     "ScreenAccessor",
     "ScreenMixin"
   ],

@@ -15,6 +15,14 @@ import java.util.stream.IntStream;
 import static org.junit.jupiter.api.Assertions.*;
 
 class FormTest {
+    @Test void inlineMarkupLeavesUnmatchedTextIntact() {
+        var text = RichTextEditor.inline("a **bold** _word_ ~~old~~ **open");
+        assertEquals("a bold word old **open", text.getString());
+        assertTrue(text.getSiblings().stream().anyMatch(span -> span.getStyle().isBold()));
+        assertTrue(text.getSiblings().stream().anyMatch(span -> span.getStyle().isItalic()));
+        assertTrue(text.getSiblings().stream().anyMatch(span -> span.getStyle().isStrikethrough()));
+    }
+
     @Test void rejectionRetainsAcceptedValueAndAllowsRetry() {
         var changes = new ArrayList<Integer>();
         var field = new Field<>(1, n -> n < 0 ? List.of(Component.literal("negative")) : List.of(), changes::add);
