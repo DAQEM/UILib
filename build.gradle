@@ -6,3 +6,16 @@ plugins {
     // see https://modmuss50.github.io/mod-publish-plugin/ for new versions
     id "me.modmuss50.mod-publish-plugin" version "2.1.1"
 }
+// Exercise the same public contracts against each loader's compiled sources.
+configure([project(':common'), project(':fabric'), project(':neoforge')]) {
+    plugins.withId('java') {
+        if (project.name != 'common') {
+            sourceSets.test.java.srcDir(rootProject.file('common/src/test/java'))
+        }
+        dependencies {
+            testImplementation 'org.junit.jupiter:junit-jupiter:5.13.4'
+            testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.13.4'
+        }
+        tasks.named('test') { useJUnitPlatform() }
+    }
+}
