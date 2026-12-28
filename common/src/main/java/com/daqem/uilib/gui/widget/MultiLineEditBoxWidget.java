@@ -126,7 +126,7 @@ public class MultiLineEditBoxWidget extends MultiLineEditBox implements IWidget,
         if (errors == null) {
             errors = new ArrayList<>();
         }
-        this.inputValidationErrors = errors;
+        this.inputValidationErrors = new ArrayList<>(errors);
     }
 
     @Override

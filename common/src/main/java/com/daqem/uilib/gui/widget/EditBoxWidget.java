@@ -79,7 +79,7 @@ public class EditBoxWidget extends EditBox implements IWidget, IInputValidatable
         if (errors == null) {
             errors = new ArrayList<>();
         }
-        this.inputValidationErrors = errors;
+        this.inputValidationErrors = new ArrayList<>(errors);
     }
 
     private ClientTooltipPositioner createTooltipPositioner(ScreenRectangle screenRectangle, boolean hovering, boolean focused) {
