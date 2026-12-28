@@ -1,0 +1,72 @@
+name: uilib_editor
+topology:
+  server: true
+  clients: [alice]
+setup:
+  - server.audit_mixins: {}
+  - client.alice.audit_mixins: {}
+  - client.alice.connect: {}
+  - client.alice.window.resize: { width: 1280, height: 720 }
+  - client.alice.wait_ticks: { ticks: 10 }
+cases:
+  - name: editor_controls
+    steps:
+      - client.alice.screen.close: {}
+      - client.alice.wait_ticks: { ticks: 5 }
+      - client.alice.input.key: { key: "key.keyboard.f12", action: "tap" }
+      - wait_until:
+          timeout_ticks: 80
+          interval_ticks: 2
+          actor: client.alice
+          call:
+            client.alice.screen.inspect: { save_as: forms }
+          expr: "contains(forms.class_name, 'EditorDemoScreen') && contains(str(forms.widgets), 'Open modal')"
+      - client.alice.wait_ticks: { ticks: 125 }
+      - client.alice.screenshot: { name: forms }
+      - client.alice.screen.click_widget: { text: "Preview" }
+      - client.alice.screen.inspect: { save_as: toggled }
+      - assert:
+          expr: "contains(str(toggled.widgets), 'Preview (OFF)')"
+          message: "Checkbox should commit on click"
+      - client.alice.screen.click_widget: { text: "Preview" }
+      - client.alice.screen.click_widget: { text: "Item: Apple" }
+      - client.alice.input.char: { text: "dia" }
+      - client.alice.input.key: { key: "key.keyboard.enter", action: "tap" }
+      - client.alice.screen.inspect: { save_as: chosen }
+      - assert:
+          expr: "contains(str(chosen.widgets), 'Item: Diamond')"
+          message: "Dropdown should focus the search box and commit the first filtered entry"
+      - client.alice.screen.click_widget: { text: "Open modal" }
+      - client.alice.screen.inspect: { save_as: modal }
+      - assert:
+          expr: "contains(str(modal.widgets), 'Dismiss') && !contains(str(modal.widgets), 'Edit HUD')"
+          message: "Only the modal participates in input while open"
+      - client.alice.input.key: { key: "key.keyboard.escape", action: "tap" }
+      - client.alice.screen.click_widget: { text: "Graph" }
+      - client.alice.wait_ticks: { ticks: 4 }
+      - client.alice.screen.click_widget: { text: "Fit" }
+      - client.alice.screenshot: { name: graph, must_differ_from: forms }
+      - client.alice.input.mouse_button: { button: "right", action: "click", x: "${forms.width / 2}", y: 80 }
+      - client.alice.screen.inspect: { save_as: menu }
+      - assert:
+          expr: "contains(str(menu.widgets), 'VirtualList') && !contains(str(menu.widgets), 'Fit')"
+          message: "A graph context menu captures the pointer"
+      - client.alice.input.mouse_button: { button: "left", action: "click", x: 2, y: 2 }
+      - client.alice.screen.click_widget: { text: "Items" }
+      - client.alice.wait_ticks: { ticks: 4 }
+      - client.alice.screenshot: { name: registry, must_differ_from: graph }
+      - client.alice.screen.click_widget: { text: "Lists" }
+      - client.alice.wait_ticks: { ticks: 4 }
+      - client.alice.screenshot: { name: lists, must_differ_from: registry }
+      - client.alice.screen.click_widget: { text: "Text" }
+      - client.alice.wait_ticks: { ticks: 4 }
+      - client.alice.screen.click_widget: { text: "Bold" }
+      - client.alice.wait_ticks: { ticks: 4 }
+      - client.alice.screenshot: { name: text, must_differ_from: lists }
+      - client.alice.screen.click_widget: { text: "Forms" }
+      - client.alice.screen.click_widget: { text: "Edit HUD" }
+      - client.alice.wait_ticks: { ticks: 4 }
+      - client.alice.input.key: { key: "key.keyboard.tab", action: "tap" }
+      - client.alice.input.key: { key: "key.keyboard.right", action: "tap" }
+      - client.alice.screenshot: { name: hud, must_differ_from: forms }
+      - client.alice.screen.close: {}

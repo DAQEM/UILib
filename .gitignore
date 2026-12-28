@@ -22,3 +22,7 @@ build
 eclipse
 run
 runs
+
+# Local test output
+**/logs/
+mc-test-results/

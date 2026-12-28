@@ -4,7 +4,7 @@ plugins {
 }
 
 neoForge {
-    version = neoforge_version
+    version = testmod_neoforge_version
     // Automatically enable neoforge AccessTransformers if the file exists
     def at = project(':common').file('src/main/resources/META-INF/accesstransformer.cfg')
     if (at.exists()) {

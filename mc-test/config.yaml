@@ -1,0 +1,13 @@
+mod_id: uilib
+mc_version: "26.4"
+loaders: [fabric, neoforge]
+launcher:
+  mode: gradle_dev
+  fabric_project: ":testmod-fabric"
+  neoforge_project: ":testmod-neoforge"
+  fabric_loader_version: "0.20.1"
+  neoforge_version: "26.4.0.25-beta"
+server_properties:
+  server-ip: "127.0.0.1"
+error_policy:
+  fail_on_log_error: true
