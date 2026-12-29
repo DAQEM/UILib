@@ -9,6 +9,7 @@ import net.minecraft.network.chat.Component;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 /** Client-only editor. Registration order is draw order. Tab cycles even hidden entries. */
 public class HudEditorScreen extends Screen {
@@ -28,7 +29,9 @@ public class HudEditorScreen extends Screen {
         if (elements.isEmpty()) return UILib.translatable("hud.empty");
         HudPlacement p = states.get(selected);
         return UILib.translatable("hud.status", elements.get(selected).label(),
-                p.offsetX(), p.offsetY(), Math.round(p.scale() * 100), Math.round(p.opacity() * 100),
+                UILib.translatable("hud.x." + p.horizontal().name().toLowerCase(Locale.ROOT)), p.offsetX(),
+                UILib.translatable("hud.y." + p.vertical().name().toLowerCase(Locale.ROOT)), p.offsetY(),
+                Math.round(p.scale() * 100), Math.round(p.opacity() * 100),
                 Component.translatable(p.visible() ? "options.on" : "options.off"));
     }
 
@@ -51,11 +54,13 @@ public class HudEditorScreen extends Screen {
                         selected == i ? 0xFF72E6A3 : 0xFFFFFFFF);
             }
         }
-        g.centeredText(font, status(), width / 2, 6, -1);
-        int y = 18;
-        for (var line : font.split(UILib.translatable("hud.help"), Math.max(1, width - 12))) {
-            g.centeredText(font, line, width / 2, y, -1);
-            y += font.lineHeight;
+        int y = 6;
+        for (var message : List.of(status(), UILib.translatable("hud.help"))) {
+            for (var line : font.split(message, Math.max(1, width - 12))) {
+                g.centeredText(font, line, width / 2, y, -1);
+                y += font.lineHeight;
+            }
+            y += 3;
         }
     }
 
@@ -129,11 +134,16 @@ public class HudEditorScreen extends Screen {
         } else if (key.isUp() || key.isDown() || key.isLeft() || key.isRight()) {
             int dx = key.isRight() ? 1 : key.isLeft() ? -1 : 0;
             int dy = key.isDown() ? 1 : key.isUp() ? -1 : 0;
-            if (key.hasShiftDown()) {
+            int spaceX = width - Math.round(e.width() * p.scale());
+            int spaceY = height - Math.round(e.height() * p.scale());
+            if (key.hasControlDown()) {
+                commit(p.reanchor(spaceX, spaceY, p.horizontal().cycle(dx), p.vertical().cycle(dy)));
+            } else if (key.hasShiftDown()) {
                 commit(new HudPlacement(p.horizontal(), p.vertical(), p.offsetX(), p.offsetY(),
                         Math.clamp(p.scale() - dy * .05f, .25f, 4f), Math.clamp(p.opacity() + dx * .05f, 0f, 1f), p.visible()));
             } else {
-                commit(move(p.x(width, e.width()) + dx, p.y(height, e.height()) + dy, false));
+                commit(move(p.x(width, e.width()) + dx, p.y(height, e.height()) + dy, false)
+                        .reanchor(spaceX, spaceY, p.horizontal(), p.vertical()));
             }
         } else return super.keyPressed(key);
         return true;

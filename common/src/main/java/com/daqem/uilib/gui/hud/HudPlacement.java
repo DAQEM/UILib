@@ -20,6 +20,10 @@ public record HudPlacement(Anchor horizontal, Anchor vertical, int offsetX, int 
             return this == END ? space - position : position - position(space, 0);
         }
 
+        Anchor cycle(int direction) {
+            return values()[Math.floorMod(ordinal() + direction, values().length)];
+        }
+
         static Anchor nearest(int space, int position) {
             if (space <= 0 || position == space / 2) return CENTER;
             if (position < space / 4) return START;
@@ -41,6 +45,13 @@ public record HudPlacement(Anchor horizontal, Anchor vertical, int offsetX, int 
 
     public int y(int screenHeight, int height) {
         return vertical.position(screenHeight - Math.round(height * scale), offsetY);
+    }
+
+    /** Change alignment while keeping the current top left. Space excludes the scaled element. */
+    public HudPlacement reanchor(int spaceX, int spaceY, Anchor h, Anchor v) {
+        int x = horizontal.position(spaceX, offsetX);
+        int y = vertical.position(spaceY, offsetY);
+        return new HudPlacement(h, v, h.offset(spaceX, x), v.offset(spaceY, y), scale, opacity, visible);
     }
 
     /** Re-anchor at an absolute position, given the space left after subtracting the scaled size. */

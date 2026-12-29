@@ -26,7 +26,13 @@
   "uilib.form.search": "Search",
   "uilib.form.position": "%s of %s",
   "uilib.graph.help": "%s of %s selected. Space cycles nodes. Arrows move the selection or pan.",
-  "uilib.hud.help": "Drag or use arrows to move • Tab selects • Space toggles visibility • Shift + ↑/↓ scales • Shift + ←/→ adjusts opacity",
+  "uilib.hud.help": "Drag or use arrows to move • Tab selects • Space toggles visibility • Ctrl + arrows change anchors • Shift + ↑/↓ scales • Shift + ←/→ adjusts opacity",
   "uilib.hud.empty": "No HUD elements",
-  "uilib.hud.status": "%s  (%s, %s)  Scale %s%%  Opacity %s%%  %s"
+  "uilib.hud.x.start": "Left",
+  "uilib.hud.x.center": "Center X",
+  "uilib.hud.x.end": "Right",
+  "uilib.hud.y.start": "Top",
+  "uilib.hud.y.center": "Center Y",
+  "uilib.hud.y.end": "Bottom",
+  "uilib.hud.status": "%s  (%s %s, %s %s)  Scale %s%%  Opacity %s%%  %s"
 }
