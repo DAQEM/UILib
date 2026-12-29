@@ -4,6 +4,21 @@ All notable changes to UI Lib are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Added
+- Added focusable components, narration and an opt-in layered screen with pointer capture, modals, searchable dropdowns and context menus.
+- Added row, column, grid and anchor layouts, resizable docks, theme colors and sprites, scaled item icons, progress bars and timed interpolation.
+- Added validated fields, checkboxes, numeric input, sliders, ARGB editing, tabs, registry and tag grids, virtualized lists and trees, drag reorder and a formatting toolbar with live rich text preview.
+- Added a graph canvas with arbitrary node bounds, multiple incoming edges, custom draw and edit hooks, pan, cursor zoom, selection, snapping, connection handles and minimap.
+- Added a HUD editor for measured elements with configurable anchors, offsets, scale, opacity and visibility. Consumers provide rendering and persistence callbacks.
+- Added shared JUnit tests, an F12 editor demo and a client/server mc-test scenario for Fabric and NeoForge.
+
+### Changed
+- Both scroll containers offer wheel input to hovered children. The two-axis container uses Minecraft's current mouse button handling for nested drags.
+- Screen narration follows the active input layer. Edit boxes accept immutable validation error lists.
+- The NeoForge test mod uses 26.4.0.25-beta for Knot 23.3.0 compatibility. UILib retains its existing NeoForge minimum.
+
 ## [23.1.0] - 2026-12-11
 
 ### Changed
