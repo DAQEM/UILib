@@ -4,7 +4,7 @@ All notable changes to UI Lib are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [23.2.0] - 2026-12-29
 
 ### Added
 - Added focusable components, narration and an opt-in layered screen with pointer capture, modals, searchable dropdowns and context menus.
