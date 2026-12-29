@@ -59,6 +59,15 @@ public class ScrollContainerWidget extends AbstractContainerWidget implements IW
     }
 
     @Override
+    public boolean mouseScrolled(double x, double y, double dx, double dy) {
+        if (!isActive()) return false;
+        if (!isOverScrollbar(x, y) && getChildAt(x, y).filter(child -> child.mouseScrolled(x, y, dx, dy)).isPresent()) {
+            return true;
+        }
+        return super.mouseScrolled(x, y, dx, dy);
+    }
+
+    @Override
     protected void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics) {
         guiGraphics.enableScissor(this.getX(), this.getY(), this.getX() + this.width, this.getY() + this.height);
 

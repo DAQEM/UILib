@@ -25,7 +25,6 @@ import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
-import java.util.Optional;
 
 public class ScrollContainer2DWidget extends AbstractContainerWidget implements IWidget, IParent {
 
@@ -112,8 +111,10 @@ public class ScrollContainer2DWidget extends AbstractContainerWidget implements 
 
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
-        if (!this.visible) {
-            return false;
+        if (!isActive()) return false;
+        if (!isOverScrollbar(mouseX, mouseY) && getChildAt(mouseX, mouseY)
+                .filter(child -> child.mouseScrolled(mouseX, mouseY, scrollX, scrollY)).isPresent()) {
+            return true;
         }
         boolean handled = false;
         if (scrollY != 0.0) {
@@ -132,42 +133,16 @@ public class ScrollContainer2DWidget extends AbstractContainerWidget implements 
         if (!this.active || !this.visible) {
             return false;
         }
-        boolean handled = false;
-        if (this.isValidClickButton(event.buttonInfo())) {
-            boolean onHBar = this.horizontalScrollbarVisible() &&
-                    event.y() >= this.getBottom() - 6 &&
-                    event.y() < this.getBottom() &&
-                    event.x() >= this.getX() &&
-                    event.x() < this.getRight();
-            this.scrollingHorizontal = onHBar;
-
-            boolean onVBar = !onHBar && this.scrollable() &&
-                    event.x() >= this.scrollBarX() &&
-                    event.x() < this.scrollBarX() + 6 &&
-                    event.y() >= this.getY() &&
-                    event.y() < this.getBottom();
-            this.scrollingVertical = onVBar;
-
-            if (onHBar || onVBar) {
-                handled = true;
-            } else {
-                Optional<GuiEventListener> optional = this.getChildAt(event.x(), event.y());
-                if (optional.isPresent()) {
-                    GuiEventListener guiEventListener = optional.get();
-                    if (guiEventListener.mouseClicked(event, bl)) {
-                        this.setFocused(guiEventListener);
-                        if (event.button() == 0) {
-                            this.setDragging(true);
-                        }
-                        handled = true;
-                    }
-                } else {
-                    this.onClick(event, bl);
-                    handled = true;
-                }
-            }
+        if (isValidClickButton(event.buttonInfo()) && isOverScrollbar(event.x(), event.y())) {
+            scrollingHorizontal = horizontalScrollbarVisible() && event.y() >= getBottom() - 6;
+            scrollingVertical = !scrollingHorizontal;
+            return true;
         }
-        return handled;
+        // Vanilla routes to the focused child and tracks left-button drags using the current input API.
+        if (getChildAt(event.x(), event.y()).isPresent()) return super.mouseClicked(event, bl);
+        if (!isValidClickButton(event.buttonInfo())) return false;
+        onClick(event, bl);
+        return true;
     }
 
     @Override

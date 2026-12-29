@@ -5,6 +5,9 @@ import com.daqem.uilib.gui.component.EmptyComponent;
 import com.daqem.uilib.gui.component.InputComponent;
 import com.daqem.uilib.gui.layout.DockPanel;
 import com.daqem.uilib.gui.layout.Layouts;
+import com.daqem.uilib.gui.widget.ScrollContainer2DWidget;
+import com.daqem.uilib.gui.widget.ScrollContainerWidget;
+import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.input.MouseButtonInfo;
 import org.junit.jupiter.api.Test;
@@ -24,6 +27,44 @@ class ComponentTest {
         assertTrue(a.isMouseOver(21, 14));
         assertFalse(a.isMouseOver(29, 14));
         assertEquals(21, a.getRectangle().left());
+    }
+
+    @Test void wheelGoesToHoveredChildBeforeScrollingParent() {
+        var control = new InputComponent(0, 0, 32, 32, null) {
+            @Override public boolean mouseScrolled(double x, double y, double dx, double dy) { return true; }
+        };
+        var root = new EmptyComponent(0, 0, 100, 160);
+        root.addComponent(control);
+        var vertical = new ScrollContainerWidget(100, 80);
+        var both = new ScrollContainer2DWidget(100, 80);
+        vertical.addComponent(root);
+        both.addComponent(root);
+        for (var area : List.of(vertical, both)) {
+            assertTrue(area.mouseScrolled(10, 10, 0, -1));
+            assertEquals(0, area.scrollAmount());
+            assertTrue(area.mouseScrolled(50, 50, 0, -1));
+            assertTrue(area.scrollAmount() > 0);
+        }
+    }
+
+    @Test void twoAxisContainerCapturesChildDragOutsideItsBounds() {
+        var dock = new DockPanel(null, DockPanel.Edge.LEFT, 40, 20, 80, Theme.DEFAULT, _ -> {});
+        dock.updateParentPosition(0, 0, 100, 100);
+        var area = new ScrollContainer2DWidget(100, 100) {
+            // Bypass keyboard auto-scroll, which reads the running client's last input type.
+            private GuiEventListener focus;
+            @Override public void setFocused(GuiEventListener target) { focus = target; }
+            @Override public GuiEventListener getFocused() { return focus; }
+        };
+        area.addComponent(dock);
+        var button = new MouseButtonInfo(1, 0);
+        assertTrue(area.mouseClicked(new MouseButtonEvent(38, 20, button), false));
+        assertTrue(area.isDragging());
+        var outside = new MouseButtonEvent(115, 20, button);
+        assertTrue(area.mouseDragged(outside, 77, 0));
+        area.mouseReleased(outside);
+        assertFalse(area.isDragging());
+        assertEquals(80, dock.extent());
     }
 
     @Test void gridAndDrag() {
