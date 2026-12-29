@@ -1,6 +1,7 @@
 package com.daqem.uilib.gui.graph;
 
 import com.daqem.uilib.UILib;
+import com.mojang.blaze3d.platform.InputConstants;
 import com.daqem.uilib.gui.Theme;
 import com.daqem.uilib.gui.component.InputComponent;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -77,7 +78,10 @@ public class GraphCanvas<K> extends InputComponent {
     public Viewport camera() { return camera; }
     public void setCamera(Viewport value) { camera = Objects.requireNonNull(value); }
     public void setMinimap(boolean show) { minimap = show; }
-    public void setEditable(boolean value) { editable = value; }
+    public void setEditable(boolean value) {
+        if (!value) cancelPointer();
+        editable = value;
+    }
     public void setGrid(double units) {
         if (units < 0 || !Double.isFinite(units)) throw new IllegalArgumentException("Invalid grid");
         grid = units;
@@ -107,6 +111,7 @@ public class GraphCanvas<K> extends InputComponent {
     }
 
     public Optional<K> hit(double x, double y) {
+        if (!isMouseOver(x, y) || inMap(x, y)) return Optional.empty();
         double wx = worldX(x), wy = worldY(y);
         for (var n : nodes.reversed().values()) {
             if (n.intersects(wx, wy, wx, wy)) return Optional.of(n.id);
@@ -143,7 +148,14 @@ public class GraphCanvas<K> extends InputComponent {
         return true;
     }
 
+    @Override public void cancelPointer() {
+        if (gesture == Gesture.MOVE) nodes.putAll(originals);
+        originals.clear();
+        gesture = null;
+    }
+
     @Override public boolean mouseClicked(MouseButtonEvent e, boolean twice) {
+        cancelPointer();
         startX = currentX = e.x();
         startY = currentY = e.y();
         if (e.isMiddleMouse() || (e.isLeftMouse() && e.hasAltDown())) {
@@ -151,7 +163,7 @@ public class GraphCanvas<K> extends InputComponent {
             return true;
         }
         if (!e.isLeftMouse()) return false;
-        if (showMap() && startX >= mapX() && startY >= mapY()) {
+        if (inMap(startX, startY)) {
             gesture = Gesture.MAP;
             seekMap();
             return true;
@@ -231,7 +243,11 @@ public class GraphCanvas<K> extends InputComponent {
     }
 
     @Override public boolean keyPressed(KeyEvent key) {
-        if (key.isSelectAll()) select(nodes.keySet());
+        if (gesture != null) return true;
+        if (key.key() == InputConstants.KEY_HOME) fit();
+        else if (key.key() == InputConstants.KEY_EQUALS || key.key() == InputConstants.KEY_MINUS) {
+            camera = camera.zoomAt(getWidth() / 2d, getHeight() / 2d, key.key() == InputConstants.KEY_EQUALS ? 1.2 : 1 / 1.2);
+        } else if (key.isSelectAll()) select(nodes.keySet());
         else if (key.isSelection() && !nodes.isEmpty()) {
             var keys = List.copyOf(nodes.keySet());
             K id = keys.get(selected.isEmpty() ? 0 : (keys.indexOf(selected.getFirst()) + 1) % keys.size());
@@ -305,6 +321,10 @@ public class GraphCanvas<K> extends InputComponent {
         } finally {
             g.disableScissor();
         }
+    }
+
+    private boolean inMap(double x, double y) {
+        return showMap() && x >= mapX() && x < mapX() + 80 && y >= mapY() && y < mapY() + 48;
     }
 
     private boolean showMap() { return minimap && !nodes.isEmpty() && getWidth() >= 180 && getHeight() >= 100; }

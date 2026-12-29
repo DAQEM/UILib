@@ -44,6 +44,9 @@ public class InputComponent extends EmptyComponent implements GuiEventListener, 
         result.addAll(root.getWidgets());
     }
 
+    /** Called if a screen rebuild or modal interrupts a captured gesture. */
+    public void cancelPointer() {}
+
     @Override public boolean isFocused() { return focused; }
     @Override public void setFocused(boolean value) { focused = value; }
     @Override public ScreenRectangle getRectangle() {

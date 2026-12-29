@@ -4,6 +4,8 @@ import com.daqem.uilib.gui.Theme;
 import com.daqem.uilib.gui.graph.GraphCanvas;
 import com.daqem.uilib.gui.graph.GraphCanvas.*;
 import com.daqem.uilib.gui.graph.Viewport;
+import com.mojang.blaze3d.platform.InputConstants;
+import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.input.MouseButtonInfo;
 import org.junit.jupiter.api.Test;
@@ -64,6 +66,46 @@ class GraphCanvasTest {
         assertEquals(16, canvas.change.getFirst().x());
         assertEquals(58, canvas.change.getLast().x());
         assertEquals(16, canvas.change.getLast().y());
+    }
+
+    @Test void interruptedDragRollsBackWithoutCommitting() {
+        var canvas = new Canvas();
+        var before = canvas.nodes();
+        canvas.mouseClicked(mouse(22, 32), false);
+        canvas.mouseDragged(mouse(45, 54), 23, 22);
+        assertNotEquals(before, canvas.nodes());
+        canvas.cancelPointer();
+        assertEquals(before, canvas.nodes());
+        assertNull(canvas.change);
+        assertFalse(canvas.mouseReleased(mouse(45, 54)));
+    }
+
+    @Test void keyboardCanNavigateAndNudgeWithoutAPointer() {
+        var canvas = new Canvas();
+        var space = new KeyEvent(InputConstants.KEY_SPACE, 32, 0, false);
+        canvas.keyPressed(space);
+        assertEquals(Set.of("a"), canvas.selection());
+        canvas.keyPressed(new KeyEvent(InputConstants.KEY_RIGHT, 0, 0, false));
+        assertEquals(9, canvas.change.getFirst().x());
+        canvas.keyPressed(space);
+        assertEquals(Set.of("b"), canvas.selection());
+        canvas.keyPressed(new KeyEvent(InputConstants.KEY_MINUS, 0, 0, false));
+        assertTrue(canvas.camera().zoom() < 1);
+        assertEquals(57.5, canvas.worldX(170), 1e-8);
+        canvas.keyPressed(new KeyEvent(InputConstants.KEY_HOME, 0, 0, false));
+        assertTrue(canvas.camera().zoom() > 1);
+    }
+
+    @Test void minimapRecentersAndDoesNotPassInputToUnderlyingNodes() {
+        var canvas = new Canvas();
+        canvas.setGraph(List.of(new Node<>("wide", 0, 0, 320, 180)), List.of());
+        assertTrue(canvas.hit(286, 172).isEmpty());
+        canvas.setCamera(new Viewport(0, 0, 2));
+        canvas.mouseClicked(mouse(286, 172), false);
+        canvas.mouseReleased(mouse(286, 172));
+        assertEquals(160, canvas.worldX(170), 1e-8);
+        assertEquals(90, canvas.worldY(110), 1e-8);
+        assertTrue(canvas.selection().isEmpty());
     }
 
     @Test void handlesProposeWithoutMutatingEdges() {

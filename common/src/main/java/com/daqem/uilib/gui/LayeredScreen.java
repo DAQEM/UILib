@@ -9,6 +9,7 @@ import net.minecraft.client.gui.navigation.FocusNavigationEvent;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.input.PreeditEvent;
 import net.minecraft.network.chat.Component;
 
 import java.util.ArrayList;
@@ -21,6 +22,7 @@ public class LayeredScreen extends AbstractScreen {
     private record Layer(IComponent root, Mode mode, GuiEventListener previous) {}
     private final List<Layer> layers = new ArrayList<>();
     private GuiEventListener capture;
+    private GuiEventListener pressed;
     private int button;
 
     public LayeredScreen(Component title) {
@@ -29,7 +31,7 @@ public class LayeredScreen extends AbstractScreen {
 
     public void push(IComponent root, Mode mode) {
         root.updateParentPosition(0, 0, width, height);
-        layers.add(new Layer(root, mode, getFocused()));
+        layers.add(new Layer(root, mode, pressed != null ? pressed : getFocused()));
         if (mode != Mode.FLOATING) {
             cancelCapture();
             setFocused(null);
@@ -49,7 +51,17 @@ public class LayeredScreen extends AbstractScreen {
         return true;
     }
 
+    /** True when a modal or popup owns keyboard and pointer input. */
+    public boolean hasModal() { return barrier() >= 0; }
+
+    @Override public void clear() { clearWidgets(); }
+
     private void cancelCapture() {
+        if (capture instanceof InputComponent input) input.cancelPointer();
+        releaseCapture();
+    }
+
+    private void releaseCapture() {
         capture = null;
         setDragging(false);
     }
@@ -97,7 +109,16 @@ public class LayeredScreen extends AbstractScreen {
             if (e.x() < root.getTotalX() || e.x() >= root.getTotalX() + root.getWidth()
                     || e.y() < root.getTotalY() || e.y() >= root.getTotalY() + root.getHeight()) return pop();
         }
-        if (target != null && target.mouseClicked(e, twice)) {
+        boolean handled = false;
+        if (target != null) {
+            pressed = target.shouldTakeFocusAfterInteraction() ? target : null;
+            try {
+                handled = target.mouseClicked(e, twice);
+            } finally {
+                pressed = null;
+            }
+        }
+        if (handled) {
             // Callbacks can replace the entire UI, including the target, synchronously.
             if (children().contains(target)) {
                 if (target.shouldTakeFocusAfterInteraction()) setFocused(target);
@@ -122,8 +143,9 @@ public class LayeredScreen extends AbstractScreen {
     @Override public boolean mouseReleased(MouseButtonEvent e) {
         if (capture != null && e.button() == button) {
             var target = capture;
-            cancelCapture();
+            releaseCapture();
             if (children().contains(target)) target.mouseReleased(e);
+            else if (target instanceof InputComponent input) input.cancelPointer();
             return true;
         }
         return barrier() >= 0;
@@ -137,18 +159,30 @@ public class LayeredScreen extends AbstractScreen {
         return super.mouseScrolled(x, y, dx, dy) || barrier() >= 0;
     }
 
+    private void validateFocus() {
+        if (getFocused() != null && !children().contains(getFocused())) setFocused(null);
+    }
+
     @Override public boolean keyPressed(KeyEvent key) {
+        validateFocus();
         if (key.isEscape() && pop()) return true;
         boolean modal = barrier() >= 0;
         return super.keyPressed(key) || modal;
     }
 
     @Override public boolean keyReleased(KeyEvent key) {
+        validateFocus();
         return super.keyReleased(key) || barrier() >= 0;
     }
 
     @Override public boolean charTyped(CharacterEvent e) {
+        validateFocus();
         return super.charTyped(e) || barrier() >= 0;
+    }
+
+    @Override public boolean preeditUpdated(PreeditEvent event) {
+        validateFocus();
+        return super.preeditUpdated(event) || hasModal();
     }
 
     @Override public void extractRenderState(GuiGraphicsExtractor g) {
