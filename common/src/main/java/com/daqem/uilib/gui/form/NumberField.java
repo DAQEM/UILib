@@ -24,10 +24,11 @@ public class NumberField extends EditBoxWidget {
         this.field = field;
         setMaxLength(64);
         setValue(Double.toString(field.get()));
-        setResponder(s -> {
+        setResponder(_ -> {
+            String s = getValue();
             List<Component> errors = check(s);
             if (errors.isEmpty()) {
-                field.submit(Double.valueOf(s));
+                field.submit(new BigDecimal(s).doubleValue());
                 errors = field.getInputValidationErrors();
             }
             setInputValidationErrors(errors);
@@ -54,7 +55,8 @@ public class NumberField extends EditBoxWidget {
 
     @Override public boolean mouseScrolled(double x, double y, double dx, double dy) {
         if (dy == 0 || !isActive()) return false;
-        double next = field.get() + Math.copySign(step, dy);
+        if (!Double.isFinite(field.get())) return false;
+        double next = BigDecimal.valueOf(field.get()).add(BigDecimal.valueOf(Math.copySign(step, dy))).doubleValue();
         setValue(BigDecimal.valueOf(Math.clamp(next, min, max)).stripTrailingZeros().toString());
         return true;
     }

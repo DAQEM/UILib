@@ -31,9 +31,14 @@ public class Slider extends AbstractSliderButton implements IWidget {
     protected void submit(double next) { field.submit(next); }
 
     @Override protected void applyValue() {
-        double next = value == 1 ? max : min + Math.round(value * (max - min) / step) * step;
+        double next = value == 1 ? max : snap(value, min, max, step);
         submit(Math.clamp(next, min, max));
         value = (field.get() - min) / (max - min);
+    }
+
+    static double snap(double fraction, double min, double max, double step) {
+        long steps = Math.round(fraction * (max - min) / step);
+        return BigDecimal.valueOf(min).add(BigDecimal.valueOf(step).multiply(BigDecimal.valueOf(steps))).doubleValue();
     }
 
     @Override protected void updateMessage() {

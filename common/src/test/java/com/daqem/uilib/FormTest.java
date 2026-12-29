@@ -35,6 +35,33 @@ class FormTest {
         assertEquals(List.of(2), changes);
     }
 
+    @Test void numericDraftDoesNotEscapeValidationAndWheelUsesDecimalSteps() {
+        var changes = new ArrayList<Double>();
+        var value = new Field<>(.2, changes::add);
+        var number = new NumberField(null, 90, Component.empty(), 0, 1, .1, value);
+        for (String invalid : List.of("", "-", "NaN", "1e400", "-1", "1.1")) {
+            number.setValue(invalid);
+            assertTrue(number.hasInputValidationErrors());
+            assertEquals(invalid, number.getValue());
+        }
+        assertTrue(changes.isEmpty());
+        assertTrue(number.mouseScrolled(1, 1, 0, 1));
+        assertEquals("0.3", number.getValue());
+        assertFalse(number.hasInputValidationErrors());
+        assertEquals(List.of(.3), changes);
+    }
+
+    @Test void sliderSnapsToDecimalStepsAndRejectsInvalidEdits() {
+        var changes = new ArrayList<Double>();
+        var field = new Field<>(0d, n -> n > .5 ? List.of(Component.literal("limit")) : List.of(), changes::add);
+        var slider = new Slider(108, Component.empty(), 0, 1, .1, field);
+        slider.onClick(new MouseButtonEvent(36, 8, new MouseButtonInfo(1, 0)), false);
+        assertEquals(.3, field.get());
+        slider.onClick(new MouseButtonEvent(91, 8, new MouseButtonInfo(1, 0)), false);
+        assertTrue(field.hasInputValidationErrors());
+        assertEquals(List.of(.3), changes);
+    }
+
     @Test void visibleWindowAndDrop() {
         var list = new VirtualList<Integer>(100, 54, 18, 1, null, Theme.DEFAULT, _ -> null, _ -> {});
         var values = IntStream.range(0, 100000).boxed().toList();
